@@ -1,0 +1,19 @@
+{
+  "drone_AP50": 0.1512339518290881,
+  "drone_AP50_95": 0.04339663575366477,
+  "drone_precision_at_025": 0.38308457711442784,
+  "drone_recall_at_025": 0.27898550724637683,
+  "drone_f1_at_025": 0.3228511530398323,
+  "tp": 77,
+  "fp": 124,
+  "fn": 199,
+  "pipeline": "yolov8",
+  "epochs": 1,
+  "validation_images": 422,
+  "confidence_cutoff": 0.25,
+  "box_iou_cutoff": 0.5,
+  "mean_inference_ms": 74.72243681666164,
+  "runtime": "PyTorch CPU, 2 threads",
+  "initialization": "Official COCO YOLOv8n, matching the reference architecture; no reference drone weights",
+  "checkpoint_sha256": "13f143fa3171243af33ed054ae77b69a72a9ca38adc944dde5bd73f4e19ad4f0"
+}

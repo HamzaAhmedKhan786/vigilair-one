@@ -1,0 +1,13 @@
+{
+  "audio": [
+    "lif250",
+    "eff500",
+    "trigger250"
+  ],
+  "visual": [
+    "rfdetr",
+    "yolo",
+    "yolov8"
+  ],
+  "policy": "Three locally evaluated listeners with at most 500 ms input; three visual families with the best measured local version. This is a practical shortlist, not a claim of universal top-three performance."
+}

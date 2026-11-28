@@ -1,0 +1,41 @@
+{
+  "id": "lif250",
+  "name": "LIF SNN \u00b7 250 ms",
+  "window_s": 0.25,
+  "hop_s": 0.1,
+  "threshold": 0.9300000000000004,
+  "fit_clips": 221,
+  "tuning_clips": 55,
+  "validation_clips": 56,
+  "best_epoch": 16,
+  "max_epochs": 60,
+  "synthetic_training_negatives": 600,
+  "external_training_negative_windows": 768,
+  "external_source": "ESC-50 folds 1\u20134 household subset",
+  "tuning": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 13,
+    "tn": 38,
+    "precision": 1.0,
+    "recall": 0.23529411764705882,
+    "f1": 0.38095238095238093,
+    "accuracy": 0.7636363636363637,
+    "false_positive_clip_rate": 0.0
+  },
+  "validation": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 7,
+    "tn": 41,
+    "precision": 0.75,
+    "recall": 0.46153846153846156,
+    "f1": 0.5714285714285714,
+    "accuracy": 0.8392857142857143,
+    "false_positive_clip_rate": 0.046511627906976744
+  },
+  "seconds": 66.29877260001376,
+  "protocol": "Clip labels are weak labels for short crops. Validation reports whether a 5-second clip produces a sustained wake from 250 ms windows with 100 ms hops. Threshold minimizes tuning false-positive clips first. ESC-50 household folds 1\u20134 add real environmental negatives. Fold 5 remains held out; no recording of the actual user room is available.",
+  "checkpoint_sha256": "947efe7efc4ad7f2cd0c9503f6e58bd578c80677cd89d37bbaa212a5c56d666d",
+  "mean_inference_ms": 4.482070007361472
+}

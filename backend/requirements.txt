@@ -7,6 +7,7 @@ python-dotenv>=1.0,<2
 httpx>=0.28,<1
 numpy>=2.0,<3
 opencv-python-headless>=4.10,<5
+av>=18.1.1,<19
 ultralytics>=8.3,<9
 lap>=0.5.12,<1
 scipy>=1.14,<2

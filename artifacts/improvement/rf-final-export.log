@@ -1,0 +1,3 @@
+[2026-11-28 19:24:02] [INFO] rf-detr - Exporting model to onnx format
+[2026-11-28 19:24:07] [INFO] rf-detr - Successfully exported ONNX model to: artifacts\improvement\rfdetr-final-onnx\rfdetr-nano.onnx
+artifacts\improvement\rfdetr-final-onnx\rfdetr-nano.onnx

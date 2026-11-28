@@ -1,0 +1,22 @@
+{
+  "pipeline": "yolo",
+  "epochs": 1,
+  "seconds": 270.5606918334961,
+  "dataset": {
+    "train": {
+      "images": 859,
+      "boxes": 842
+    },
+    "valid": {
+      "images": 422,
+      "boxes": 387
+    }
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.1476520121733437,
+    "metrics/recall(B)": 0.2288825816567707,
+    "metrics/mAP50(B)": 0.0837291701712064,
+    "metrics/mAP50-95(B)": 0.04537034051122332,
+    "fitness": 0.04537034051122332
+  }
+}

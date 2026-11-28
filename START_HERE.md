@@ -1,5 +1,16 @@
 # Start here
 
+After cloning, run `git lfs pull` from the repository root to download the model weights. Then run these commands in a Command Prompt to install the dependencies and configure the model paths.
+
+```cmd
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
+cd dashboard
+npm ci
+cd ..
+```
+
 Open this whole folder in VS Code. From its Command Prompt terminal:
 
 ```cmd

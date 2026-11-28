@@ -4,19 +4,22 @@
     {
       "label": "Start demo",
       "type": "process",
-      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/bin/python",
       "args": [
         "${workspaceFolder}/live_demo.py"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      }
     },
     {
       "label": "Frontend dev server",
       "type": "process",
-      "command": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+      "command": "node",
       "args": [
         "node_modules/vite/bin/vite.js",
         "--host",
@@ -26,14 +29,14 @@
         "--strictPort"
       ],
       "options": {
-        "cwd": "${workspaceFolder}/dashboard"
+        "cwd": "${workspaceFolder}/frontend"
       },
       "problemMatcher": []
     },
     {
       "label": "Backend tests",
       "type": "process",
-      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/bin/python",
       "args": [
         "-m",
         "pytest",
@@ -43,7 +46,10 @@
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      }
     }
   ]
 }

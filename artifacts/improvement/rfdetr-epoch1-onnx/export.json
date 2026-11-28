@@ -1,0 +1,5 @@
+{
+  "checkpoint": "artifacts\\improvement\\rfdetr-epoch1.pth",
+  "sha256": "59e744859c41f59a7ad7a4832bb4a9afae54ee99d129fe9357c49270641411eb",
+  "onnx": "artifacts\\improvement\\rfdetr-epoch1-onnx\\rfdetr-nano.onnx"
+}

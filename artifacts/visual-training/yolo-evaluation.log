@@ -1,0 +1,50 @@
+Evaluated 1/422
+Evaluated 51/422
+Evaluated 101/422
+Evaluated 151/422
+Evaluated 201/422
+Evaluated 251/422
+Evaluated 301/422
+Evaluated 351/422
+Evaluated 401/422
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.22s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.91s).
+Accumulating evaluation results...
+DONE (t=0.22s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.084
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.178
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.074
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.128
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.040
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.039
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.175
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.207
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.218
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.219
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.163
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.340
+{
+  "drone_AP50": 0.17814667489891187,
+  "drone_AP50_95": 0.0837140683444756,
+  "drone_precision_at_025": 0.6785714285714286,
+  "drone_recall_at_025": 0.06884057971014493,
+  "drone_f1_at_025": 0.125,
+  "tp": 19,
+  "fp": 9,
+  "fn": 257,
+  "validation_images": 422,
+  "confidence_cutoff": 0.25,
+  "box_iou_cutoff": 0.5,
+  "mean_inference_ms": 54.586661283138056,
+  "pipeline": "yolo",
+  "epochs": 1
+}

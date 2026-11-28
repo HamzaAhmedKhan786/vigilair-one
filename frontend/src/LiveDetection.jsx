@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {request} from './api'
-import {wakeStep} from './modelLab.mjs'
+import {wakeStep,expiredBackground,audioTriggerDecision,cameraAccessError} from './modelLab.mjs'
 import {MovementHex} from './MovementHex'
 import {initialCamera,cameraActive,audioCamera,periodicCamera,expireScan,observeCamera} from './cameraGate.mjs'
 const BASE=(import.meta.env.VITE_API_BASE_URL??'').replace(/\/$/,'')
@@ -16,7 +16,7 @@ function wav(samples){
 }
 async function inference(path,body,signal){
   const r=await fetch(`${BASE}/api/model-lab/${path}`,{method:'POST',body,signal})
-  if(!r.ok){const p=await r.json().catch(()=>({}));throw new Error(typeof p.detail==='string'?p.detail:`Inference failed (${r.status})`)}
+  if(!r.ok){const p=await r.json().catch(()=>({})),detail=p.detail;const e=new Error(typeof detail==='string'?detail:detail?.message??`Inference failed (${r.status})`);e.status=r.status;e.code=detail?.code;throw e}
   return r.json()
 }
 function recentSamples(r,n){
@@ -29,6 +29,7 @@ export function LiveDetection({onUpload}){
   const [visualModels,setVisualModels]=useState([])
   const [models,setModels]=useState([]),[acoustic,setAcoustic]=useState('lif250'),[visual,setVisual]=useState('rfdetr'),[refinement,setRefinement]=useState(false)
   const [threshold,setThreshold]=useState(.93),[fallback,setFallback]=useState(false),[scan,setScan]=useState(10)
+  const [cameraOpening,setCameraOpening]=useState(false),[cameraError,setCameraError]=useState('')
   const [running,setRunning]=useState(false),[starting,setStarting]=useState(false),[cameraOn,setCameraOn]=useState(false)
   const [calibrating,setCalibrating]=useState(false),[canCalibrate,setCanCalibrate]=useState(false),[background,setBackground]=useState(null)
   const [gate,setGate]=useState(initialCamera)
@@ -40,10 +41,11 @@ export function LiveDetection({onUpload}){
     if(selected){setAcoustic(selected.id);setThreshold(Number(selected.threshold.toFixed(3)))}
   }}).catch(()=>{});return()=>{active=false}},[])
   const closeCamera=r=>{
+    r.cameraGeneration=(r.cameraGeneration??0)+1
     if(r.camera){const old=r.session;r.session=crypto.randomUUID();r.segment=(r.segment??0)+1;void fetch(`${BASE}/api/model-lab/sessions/${old}`,{method:'DELETE'}).catch(()=>{})}
     r.camera?.getTracks().forEach(t=>t.stop());r.camera=null
     if(video.current)video.current.srcObject=null
-    setCameraOn(false);setFrame(null)
+    setCameraOn(false);setCameraOpening(false);setFrame(null)
   }
   const stop=()=>{
     const r=runtime.current;if(!r)return
@@ -51,13 +53,13 @@ export function LiveDetection({onUpload}){
     r.mic?.getTracks().forEach(t=>t.stop());closeCamera(r)
     r.processor?.disconnect();r.source?.disconnect();void r.context?.close()
     void fetch(`${BASE}/api/model-lab/sessions/${r.session}`,{method:'DELETE'}).catch(()=>{})
-    setRunning(false);setStarting(false);setCalibrating(false);setCanCalibrate(false);setGate(initialCamera());setCameraReason('None')
+    setCameraError('');setAudio(null);setRunning(false);setStarting(false);setCalibrating(false);setCanCalibrate(false);setGate(initialCamera());setCameraReason('None')
     setMessage('Listening stopped. Microphone and camera released.')
   }
   useEffect(()=>()=>{const r=runtime.current;if(r){r.active=false;clearInterval(r.timer);r.abort.abort();r.mic?.getTracks().forEach(t=>t.stop());r.camera?.getTracks().forEach(t=>t.stop());r.processor?.disconnect();r.source?.disconnect();void r.context?.close()}},[])
   async function calibrate(){
     const r=runtime.current;if(!r?.active||r.length<48000)return
-    r.calibrating=true;r.wake={};r.background=null;applyGate(r,initialCamera());closeCamera(r);setCameraReason('None')
+    r.calibrating=true;r.wake={};r.background=null;savedBackground.current=null;setAudio(null);applyGate(r,initialCamera());closeCamera(r);setCameraReason('None')
     setCalibrating(true);setBackground(null)
     const blob=wav(recentSamples(r,48000))
     try{
@@ -70,11 +72,41 @@ export function LiveDetection({onUpload}){
     }catch(e){if(r.active)setMessage(`Calibration failed: ${e.message}`)}
     finally{r.calibrating=false;if(r.active)setCalibrating(false)}
   }
+  async function openCamera(r){
+    if(!r.active||r.camera||r.cameraBusy||!cameraActive(r.gate))return
+    r.cameraBusy=true
+    const generation=r.cameraGeneration??0
+    setCameraOpening(true);setCameraError('')
+    setMessage('Camera requested. Allow the browser camera permission prompt if it appears.')
+    let stream=null
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:refinement?1280:640},height:{ideal:refinement?720:480}},audio:false})
+      if(!r.active||generation!==(r.cameraGeneration??0)||!cameraActive(r.gate)){stream.getTracks().forEach(t=>t.stop());return}
+      if(!video.current)throw new Error('Camera preview is unavailable')
+      r.camera=stream;video.current.srcObject=stream;await video.current.play()
+      if(!r.active||generation!==(r.cameraGeneration??0)||!cameraActive(r.gate)){
+        if(r.camera===stream)closeCamera(r);else stream.getTracks().forEach(t=>t.stop())
+        return
+      }
+      r.cameraDenied=false;setCameraOn(true);setMessage('Camera active. Searching for a drone in the video.')
+    }catch(e){
+      stream?.getTracks().forEach(t=>t.stop())
+      if(r.camera===stream)r.camera=null
+      if(video.current?.srcObject===stream)video.current.srcObject=null
+      if(r.active&&generation===(r.cameraGeneration??0)){
+        r.cameraDenied=true;setCameraOn(false);setCameraError(cameraAccessError(e));setMessage('Audio cue received, but camera access failed. See the camera error below.')
+      }
+    }finally{r.cameraBusy=false;if(r.active)setCameraOpening(false)}
+  }
+  function retryCamera(){
+    const r=runtime.current;if(!r?.active)return
+    r.cameraDenied=false;void openCamera(r)
+  }
   async function start(){
     if(runtime.current)return
     const r={active:true,session:crypto.randomUUID(),abort:new AbortController(),buffer:[],length:0,totalSamples:0,lastAudioSample:0,
       gate:initialCamera(),nextScan:performance.now()+scan*1000,nextFrame:0,wake:{},audioBusy:false,frameBusy:false,started:performance.now(),frames:[]}
-    runtime.current=r;setGate(r.gate);setStarting(true);setHistory([]);setAudio(null);setFrame(null);setCanCalibrate(false)
+    runtime.current=r;setCameraError('');setCameraOpening(false);setGate(r.gate);setStarting(true);setHistory([]);setAudio(null);setFrame(null);setCanCalibrate(false)
     try{
       setMessage('Preparing the selected model before microphone capture…')
       await inference(`warm-audio?model=${acoustic}`,undefined,r.abort.signal)
@@ -82,7 +114,7 @@ export function LiveDetection({onUpload}){
       r.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false})
       if(!r.active){r.mic.getTracks().forEach(t=>t.stop());return}
       r.deviceId=r.mic.getAudioTracks()[0]?.getSettings().deviceId
-      if(savedBackground.current?.deviceId===r.deviceId){r.background=savedBackground.current;setBackground(r.background)}else setBackground(null)
+      if(r.deviceId&&savedBackground.current?.deviceId===r.deviceId){r.background=savedBackground.current;setBackground(r.background)}else setBackground(null)
       r.context=new AudioContext({sampleRate:16000});await r.context.resume()
       if(!r.active)return
       if(r.context.sampleRate!==16000)throw new Error('This browser must support a 16 kHz AudioContext')
@@ -102,14 +134,7 @@ export function LiveDetection({onUpload}){
         const now=performance.now()
         if(fallback&&now>=r.nextScan&&r.gate.phase==='listening'){applyGate(r,periodicCamera(r.gate,now));r.nextScan=now+scan*1000;setCameraReason('Periodic visual check');setMessage('Camera requested by periodic check, independently of audio')}
         if(!r.frameBusy)applyGate(r,expireScan(r.gate,now))
-        if(cameraActive(r.gate)&&!r.camera&&!r.cameraBusy&&!r.cameraDenied){
-          r.cameraBusy=true
-          try{
-            const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:refinement?1280:640},height:{ideal:refinement?720:480}},audio:false})
-            if(!r.active){stream.getTracks().forEach(t=>t.stop());return}
-            r.camera=stream;video.current.srcObject=stream;await video.current.play();setCameraOn(true)
-          }catch(e){r.cameraDenied=true;if(r.active)setMessage(`Camera unavailable: ${e.message}. Stop and restart after granting permission.`)}finally{r.cameraBusy=false}
-        }
+        if(cameraActive(r.gate)&&!r.camera&&!r.cameraBusy&&!r.cameraDenied)void openCamera(r)
         if(!r.active)return
         if(!cameraActive(r.gate)&&r.camera&&!r.frameBusy)closeCamera(r)
         const hop=seconds<=.5?1600:8000
@@ -121,11 +146,17 @@ export function LiveDetection({onUpload}){
           r.audioPromise=inference(`audio?${params}`,wav(recentSamples(r,n)),r.abort.signal).then(a=>{
             if(!r.active||profile!==r.background?.id)return
             r.wake=wakeStep(r.wake,a.wake_eligible?a.score:0,{threshold})
-            setAudio({...a,smooth:r.wake.smooth,round_trip_ms:performance.now()-sent})
+            setAudio({...a,smooth:r.wake.smooth,decision:audioTriggerDecision(a,r.wake,threshold,r.gate.phase),round_trip_ms:performance.now()-sent})
             const before=r.gate.phase
             applyGate(r,audioCamera(r.gate,{wake:r.wake.wake,rawPositive:a.wake_eligible&&a.score>=threshold&&!a.quiet_gated,now:performance.now()}))
             if(r.gate.phase==='searching'&&before!=='searching'){setCameraReason('Confirmed audio cue');setMessage('Audio wake: camera will search until a drone candidate is located; then track until a confirmed hex-zone exit')}
-          }).catch(e=>{if(r.active)setMessage(e.message)}).finally(()=>{r.audioBusy=false})
+          }).catch(e=>{
+            if(!r.active)return
+            if(expiredBackground(e)&&profile===r.background?.id){
+              r.background=null;r.wake={};savedBackground.current=null;setBackground(null);setAudio(null)
+              setMessage('Background calibration expired or was lost after a backend restart. Calibrate from the last 3 seconds of drone-free sound to rearm camera wake.')
+            }else setMessage(e.message)
+          }).finally(()=>{r.audioBusy=false})
         }
         if(r.camera&&video.current?.readyState>=2&&!r.frameBusy&&now>=r.nextFrame){
           r.frameBusy=true;r.nextFrame=now+100
@@ -153,7 +184,7 @@ export function LiveDetection({onUpload}){
       r.timer=setInterval(()=>{void tick().catch(e=>{if(r.active)setMessage(e.message)})},100)
     }catch(e){stop();setMessage(`Listening unavailable: ${e.message}`);setStarting(false)}
   }
-  return <section className="panel live-detection" aria-label="Live model detection"><div className="panel-heading"><div><small>OPT-IN MICROPHONE → BACKGROUND VETO → CAMERA → TRACKING</small><h2>Live audio and visual detection</h2></div><span className="badge cyan">{cameraOn?'Camera active':running?'Listening':'Stopped'}</span></div>
+  return <section className="panel live-detection" aria-label="Live model detection"><div className="panel-heading"><div><small>OPT-IN MICROPHONE → BACKGROUND VETO → CAMERA → TRACKING</small><h2>Live audio and visual detection</h2></div><span className="badge cyan">{cameraOn?'Camera active':cameraOpening?'Opening camera…':cameraError?'Camera blocked':running?'Listening':'Stopped'}</span></div>
     <p className="padded"><button onClick={onUpload}>Upload audio + video</button> Analyze saved recordings instead of the microphone and camera.</p>
     <div className="model-settings"><label>Listening model<select aria-label="Listening model" value={acoustic} disabled={running||starting} onChange={e=>{setAcoustic(e.target.value);setThreshold(Number((models.find(m=>m.id===e.target.value)?.threshold??.93).toFixed(3)))}}>
       {(models.length?models.filter(m=>m.window_s<=.5):[{id:'lif250',name:'LIF SNN · 250 ms',available:true}]).map(m=><option key={m.id} value={m.id} disabled={!m.available}>{m.name}</option>)}</select></label>
@@ -167,15 +198,18 @@ export function LiveDetection({onUpload}){
       <button onClick={calibrate} disabled={!running||!canCalibrate||calibrating}>{calibrating?'Calibrating…':'Calibrate from last 3 s (no drone)'}</button>
     </div>
     <p className="padded" role="status">{message}</p>
+    {cameraOpening&&<p className="padded" aria-label="Camera permission pending">Opening camera: check the browser camera permission prompt. Audio scoring continues while permission is pending.</p>}
+    {cameraError&&<div className="padded" role="alert" aria-label="Camera access error"><p>{cameraError}</p>{cameraActive(gate)&&<button onClick={retryCamera} disabled={cameraOpening}>Retry camera</button>}</div>}
+    <p className="padded" aria-label="Audio trigger decision"><strong>Camera wake decision: </strong>{!running?'Listening stopped':calibrating?'Calibrating background':!background?'Blocked: background calibration required. Click Calibrate from last 3 s (no drone) while only background sound is present.':audio?.decision??'Waiting for the next audio result'}</p>
     <div className="padded" aria-label="Camera lifecycle"><strong>Camera stage: {gate.phase}</strong>
       <p>Camera zone: {gate.home?`hex (${gate.home.q}, ${gate.home.r})`:'assigned after two visual confirmations'} · Target zone: {gate.target?`hex (${gate.target.cell.q}, ${gate.target.cell.r})`:'unavailable'}</p>
       {gate.lastHandoff&&<p>Last image-zone transition: ({gate.lastHandoff.from.q}, {gate.lastHandoff.from.r}) → ({gate.lastHandoff.to.q}, {gate.lastHandoff.to.r}). Another physical camera is not configured automatically.</p>}
     </div>
     <p className="padded">Audio wake: {background?'armed with measured background':'disarmed · background calibration required'} · Camera trigger: <strong>{cameraReason}</strong></p>
-    <p className="padded research-note">Live selection includes only the two 250 ms SNNs; longer clip models remain available for uploaded recordings and comparison. Collect 250 ms of sound and update every 100 ms; compute and network times are shown separately. Calibrate only when no drone is present, after three seconds of listening. Unchanged room sound is vetoed even if the raw score is high. This gate can miss a quiet drone resembling the background. Periodic camera checks are off by default and can be enabled independently. After an audio wake, search has no timeout; temporary visual loss keeps the camera on. Two visual checks at confidence 0.5 or higher locate the target; three checks beyond the initial hex boundary confirm exit. Stop listening always releases devices.</p>
+    <p className="padded research-note">Live selection includes the two 250 ms SNNs and EfficientAT with 500 ms input. A high raw score alone does not confirm a camera wake: background change and sustained audio confirmation must also pass. The app polls every 100 ms; compute and network times are shown separately. Calibrate only when no drone is present, after three seconds of listening. Unchanged room sound is vetoed even if the raw score is high. This gate can miss a quiet drone resembling the background. Periodic camera checks are off by default and can be enabled independently. After an audio wake, search has no timeout; temporary visual loss keeps the camera on. Two visual checks at confidence 0.5 or higher locate the target; three checks beyond the initial hex boundary confirm exit. Stop listening always releases devices.</p>
     {audio&&<div className="padded" aria-label="Live audio result"><p>Raw model score: <strong>{audio.score.toFixed(3)}</strong> · threshold {threshold.toFixed(3)} · {audio.wake_eligible?'new sound eligible for confirmation':audio.suppression_reason}</p>
       <p>Audio window {Math.round(audio.capture_ms??audio.window_s*1000)} ms · model compute {audio.inference_ms.toFixed(1)} ms · local request {audio.round_trip_ms.toFixed(1)} ms</p>
-      <small>A raw score is not a calibrated probability that a drone is present. Sound class: {audio.sound_class}.</small></div>}
+      <small>A raw score is not a calibrated probability that a drone is present. Top predicted sound class: {audio.sound_class}.</small></div>}
     <div className="annotated-stage" style={{aspectRatio:`${dimensions.width}/${dimensions.height}`,maxWidth:700,margin:'auto'}}><video ref={video} muted playsInline/>
       {frame?.boxes.map((b,i)=><span className="video-box amber" key={i} style={{left:`${100*b.xyxy[0]/frame.width}%`,top:`${100*b.xyxy[1]/frame.height}%`,width:`${100*(b.xyxy[2]-b.xyxy[0])/frame.width}%`,height:`${100*(b.xyxy[3]-b.xyxy[1])/frame.height}%`}}><span>drone · {b.track_id} · {(100*b.confidence).toFixed(0)}%</span></span>)}</div>
     <MovementHex homeZone={gate.home} until={history.at(-1)?.offset_s??0} frames={history} width={dimensions.width} height={dimensions.height}/>

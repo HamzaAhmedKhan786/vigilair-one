@@ -33,3 +33,25 @@ export function imageHex(x,y,size=45) {
   if(da>db && da>dc)a=-b-c;else if(db>dc)b=-a-c
   return { q:a,r:b,x:size*Math.sqrt(3)*(a+b/2),y:size*1.5*b }
 }
+
+
+export function expiredBackground(error){
+  return error?.code==='background_expired'||error?.status===422&&/background calibration expired/i.test(error.message)
+}
+
+export function audioTriggerDecision(audio,wake,threshold,phase){
+  if(!audio.wake_eligible)return `Blocked: ${audio.suppression_reason??'Background calibration required'}`
+  if(audio.quiet_gated)return 'Waiting: quiet audio'
+  if(phase==='handed-off')return 'Camera search completed: waiting for the audio cue to clear before rearming'
+  if(wake.wake)return 'Confirmed drone audio cue: camera requested'
+  if(audio.score<threshold)return 'Waiting: model score below wake threshold'
+  const votes=wake.recent.filter(Boolean).length
+  return `Confirming audio cue: ${votes}/3 positive windows; filtered score ${wake.smooth.toFixed(3)} / ${threshold.toFixed(3)}`
+}
+
+export function cameraAccessError(error){
+  if(['NotAllowedError','SecurityError'].includes(error?.name))return 'Camera access is blocked. Allow camera access for this site in the browser and Windows privacy settings, then click Retry camera.'
+  if(error?.name==='NotFoundError')return 'No camera was found. Connect a webcam, then click Retry camera.'
+  if(error?.name==='NotReadableError')return 'The camera could not be opened. Close other apps using it and check Windows camera access, then click Retry camera.'
+  return `Camera could not start: ${error?.message??'unknown device error'}. Click Retry camera after checking camera access.`
+}

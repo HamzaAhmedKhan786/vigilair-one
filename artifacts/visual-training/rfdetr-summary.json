@@ -1,0 +1,18 @@
+{
+  "pipeline": "rfdetr",
+  "epochs": 1,
+  "seconds": 2132.097356081009,
+  "dataset": {
+    "train": {
+      "images": 859,
+      "boxes": 842
+    },
+    "valid": {
+      "images": 422,
+      "boxes": 387
+    }
+  },
+  "metrics": {
+    "training_complete": true
+  }
+}

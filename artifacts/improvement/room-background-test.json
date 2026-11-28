@@ -1,0 +1,234 @@
+{
+  "source": "https://github.com/karolpiczak/ESC-50",
+  "license": "CC BY-NC 3.0, with per-clip attribution in LICENSE",
+  "clips": 64,
+  "positive_clips": 0,
+  "fold": 5,
+  "note": "External negative-only check: measures false wakes, not drone recall or complete test accuracy. Fold 5 excluded from local supervised training. Pretraining source overlap cannot be ruled out. No actual user room recording available.",
+  "models": [
+    {
+      "id": "lif250",
+      "threshold": 0.9300000000000004,
+      "false_wakes": 5,
+      "negative_clips": 64,
+      "false_positive_rate": 0.078125,
+      "by_class": {
+        "breathing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "clock_tick": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "coughing": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "keyboard_typing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "laughing": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "snoring": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "vacuum_cleaner": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "washing_machine": {
+          "n": 8,
+          "false_wakes": 2
+        }
+      },
+      "seconds": 3.386141399969347
+    },
+    {
+      "id": "lif250-room",
+      "threshold": 0.9300000000000004,
+      "false_wakes": 3,
+      "negative_clips": 64,
+      "false_positive_rate": 0.046875,
+      "by_class": {
+        "breathing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "clock_tick": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "coughing": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "keyboard_typing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "laughing": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "snoring": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "vacuum_cleaner": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "washing_machine": {
+          "n": 8,
+          "false_wakes": 1
+        }
+      },
+      "seconds": 2.1649164000409655
+    },
+    {
+      "id": "trigger250",
+      "threshold": 0.8800000000000003,
+      "false_wakes": 0,
+      "negative_clips": 64,
+      "false_positive_rate": 0.0,
+      "by_class": {
+        "breathing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "clock_tick": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "coughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "keyboard_typing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "laughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "snoring": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "vacuum_cleaner": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "washing_machine": {
+          "n": 8,
+          "false_wakes": 0
+        }
+      },
+      "seconds": 6.075554699986242
+    },
+    {
+      "id": "eff500",
+      "threshold": 0.9850000000000004,
+      "false_wakes": 1,
+      "negative_clips": 64,
+      "false_positive_rate": 0.015625,
+      "by_class": {
+        "breathing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "clock_tick": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "coughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "keyboard_typing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "laughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "snoring": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "vacuum_cleaner": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "washing_machine": {
+          "n": 8,
+          "false_wakes": 1
+        }
+      },
+      "seconds": 52.6400778000243
+    }
+  ],
+  "room_candidate_edth": {
+    "train": {
+      "n": 221,
+      "accuracy": 0.8099547511312217,
+      "precision": 0.9333333333333333,
+      "recall": 0.4117647058823529,
+      "f1": 0.5714285714285714,
+      "specificity": 0.9869281045751634,
+      "balanced_accuracy": 0.6993464052287581,
+      "false_positive_rate": 0.013071895424836555,
+      "false_negative_rate": 0.5882352941176471,
+      "npv": 0.7905759162303665,
+      "roc_auc": 0.8342945021145713,
+      "average_precision": 0.778001974304413,
+      "tp": 28,
+      "tn": 151,
+      "fp": 2,
+      "fn": 40
+    },
+    "tuning": {
+      "n": 55,
+      "accuracy": 0.7636363636363637,
+      "precision": 1.0,
+      "recall": 0.23529411764705882,
+      "f1": 0.38095238095238093,
+      "specificity": 1.0,
+      "balanced_accuracy": 0.6176470588235294,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.7647058823529411,
+      "npv": 0.7450980392156863,
+      "roc_auc": 0.7337461300309598,
+      "average_precision": 0.6414329999374628,
+      "tp": 4,
+      "tn": 38,
+      "fp": 0,
+      "fn": 13
+    },
+    "validation": {
+      "n": 56,
+      "accuracy": 0.8392857142857143,
+      "precision": 0.75,
+      "recall": 0.46153846153846156,
+      "f1": 0.5714285714285714,
+      "specificity": 0.9534883720930233,
+      "balanced_accuracy": 0.7075134168157424,
+      "false_positive_rate": 0.046511627906976716,
+      "false_negative_rate": 0.5384615384615384,
+      "npv": 0.8541666666666666,
+      "roc_auc": 0.8658318425760286,
+      "average_precision": 0.7522776368930215,
+      "tp": 6,
+      "tn": 41,
+      "fp": 2,
+      "fn": 7
+    }
+  }
+}
