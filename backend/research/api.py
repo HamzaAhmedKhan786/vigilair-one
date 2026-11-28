@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from backend.config import get_settings
+from backend.core.config import get_settings
 from .media import MAX_MEDIA_BYTES, MEDIA_TYPES, MediaError, MediaStore, wav_visualization
 from .registry import PackageRegistry
 from .scenario import scenario

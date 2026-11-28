@@ -4,24 +4,25 @@ Low-cost aerial awareness and operator decision support for critical-infrastruct
 
 **Overview** opens by default with the fictional MapLibre honeycomb, synthetic replay, incident queue, camera replay, local evidence preview and operator review. **Research Lab** offers virtual sensors, media uploads, annotations, WAV analysis, model-package readiness and mathematical validation. Both use shared application state and the same FastAPI services. Optional local camera and microphone toggles support hardware-free input checks; drone classification remains unavailable without validated model weights. See [Research demonstration](docs/RESEARCH_DEMO.md) for provenance, setup, endpoints and limits.
 
-Dashboard captures: [Overview 1440×900 dark 2D](docs/screenshots/overview-1440.png), [Overview 1920×1080 light 3D](docs/screenshots/overview-1920-light.png), [Research Lab dark 2D](docs/screenshots/research-1440.png), and [Research Lab light 3D](docs/screenshots/research-1920-light.png). Capture the running API and Vite app again with `node scripts/capture_research.mjs`.
+Dashboard captures: [Overview 1440×900 dark 2D](docs/screenshots/overview-1440.png), [Overview 1920×1080 light 3D](docs/screenshots/overview-1920-light.png), [Research Lab dark 2D](docs/screenshots/research-1440.png), and [Research Lab light 3D](docs/screenshots/research-1920-light.png). Capture the running API and Vite app again with `node scripts/capture_research.mjs` from `frontend/`.
 
 ## Run the demo
 
 Frontend:
 
 ```powershell
+cd frontend
 npm install
 npm run dev
 ```
 
-Backend on Windows:
+Backend on Windows (from the repository root):
 
 ```powershell
 Copy-Item .env.example .env
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -45,9 +46,9 @@ Experimental SNN outputs can use the same evaluator with `source: snn`, `weights
 
 ### Hybrid YOLO and SNN activity replay
 
-Open **Model evaluation** to run the bundled hybrid experiment, or run `python -m backend.hybrid_replay` from the repository root. The spiking branch runs a CPU leaky integrate-and-fire simulation on paired temporal windows. The console reports synthetic vision labels, simulated event counts, actual simulated spikes, and measured CPU compute time for the spiking step.
+Open **Model evaluation** to run the bundled hybrid experiment, or run `python -m backend.replay.hybrid` from the repository root. The spiking branch runs a CPU leaky integrate-and-fire simulation on paired temporal windows. The console reports synthetic vision labels, simulated event counts, actual simulated spikes, and measured CPU compute time for the spiking step.
 
-Use `python -m backend.hybrid_replay path/to/paired-windows.json` with data shaped like `testsampledata/hybrid_replay.json`. Pair event windows and vision detections from the same time interval and image region before exporting them. Supply the YOLO class and confidence for that region and ordered relative event timestamps in milliseconds. Mark the input provenance explicitly. The evaluator accepts recorded event windows and YOLO prediction values, but does not ingest raw event-camera files or automatically align camera streams. Optional activity labels allow an activity agreement score. This experiment does not measure drone classification accuracy, sensor power, or end-to-end latency.
+Use `python -m backend.replay.hybrid path/to/paired-windows.json` with data shaped like `data/samples/hybrid_replay.json`. Pair event windows and vision detections from the same time interval and image region before exporting them. Supply the YOLO class and confidence for that region and ordered relative event timestamps in milliseconds. Mark the input provenance explicitly. The evaluator accepts recorded event windows and YOLO prediction values, but does not ingest raw event-camera files or automatically align camera streams. Optional activity labels allow an activity agreement score. This experiment does not measure drone classification accuracy, sensor power, or end-to-end latency.
 
 ### Challenge 05 model integration
 
@@ -59,7 +60,7 @@ Operator decisions are stored in local SQLite at `DECISION_DB_PATH`. Reloading t
 
 To score the forecast against a held-out observation in the same site and track, run `python -m scripts.evaluate_forecast data/scenario.json --horizon 10 --tolerance 1`. Review the sample count and input provenance before interpreting error. Sparse replay tracks may yield no comparable samples.
 
-Run the browser workflow test using `npm run test:browser`. Set `PLAYWRIGHT_CHANNEL=msedge` in the environment to use installed Edge, or install Playwright Chromium with `npx playwright install chromium`.
+Run the browser workflow test from `frontend/` using `npm run test:browser`. Set `PLAYWRIGHT_CHANNEL=msedge` in the environment to use installed Edge, or install Playwright Chromium with `npx playwright install chromium`.
 
 Run the complete local verification suite with:
 
@@ -92,17 +93,32 @@ The API caches each site for 15 minutes and clearly labels stale data during pro
 
 ## Repository map
 
-- `src/`: React operator console.
-- `backend/`: FastAPI service, schemas, replay, tracker, and risk engine.
-- `data/`: camera registry and synthetic observations.
-- `docs/SYSTEM_DESIGN.md`: architecture and scaling plan.
-- `docs/DATA_CONTRACT.md`: expected camera, detection, tracking, and sensor payloads.
-- `docs/MODELS_AND_ENV.md`: model choices, Featherless usage, and environment setup.
-- `docs/ALGORITHMS.md`: detector, tracker, geometry, fusion, XGBoost, and evaluation choices.
-- `docs/HARDWARE_PLAN.md`: fixed-site low-cost hardware and calibration requirements.
-- `docs/DATASETS.md`: candidate public/research datasets and leakage-safe split policy.
-- `docs/screenshots/console-1440.png` and `console-1920.png`: browser captures of the operations console.
-- `testsampledata/`: synthetic multimodal fixtures for video, detections, tracks, radar, thermal, Remote ID, acoustic, weather, health, and incidents.
+```text
+vigilair-one/
+├── frontend/            React operator console (Vite)
+│   ├── src/             components, styles, theme, unit tests (*.test.mjs)
+│   ├── public/          static assets and the synthetic demo frame
+│   ├── tests/           Playwright browser tests
+│   └── scripts/         dashboard screenshot capture
+├── backend/             FastAPI service (Python); run from the repository root
+│   ├── main.py          HTTP API entry point (uvicorn backend.main:app)
+│   ├── core/            settings, typed schemas, security helpers
+│   ├── sensors/         audio features, video, detector, hardware adapters, weather, sensor fusion
+│   ├── tracking/        track store, Kalman filter, association, geometry, geospatial, calibration, multi-site
+│   ├── decision/        risk engine, optional XGBoost risk, decision packet and store, resource allocation, operator brief
+│   ├── replay/          scenario loader and hybrid YOLO + SNN replay
+│   ├── model_integration/  Challenge 05 acoustic and RF-DETR adapters
+│   ├── research/        Research Lab API, media store, hex grid, package registry
+│   ├── tests/           pytest suite
+│   └── requirements.txt
+├── models/              model registry and packages (weights through Git LFS)
+├── data/                site, camera, calibration and scenario configuration
+│   └── samples/         synthetic multimodal fixtures (video, detections, tracks, radar, thermal, Remote ID, acoustic, weather, health, incidents)
+├── scripts/             run, verify, security check, training and evaluation tools
+└── docs/                design, algorithms, data contract, hardware, datasets, Challenge 05 brief, screenshots
+```
+
+Key documents: [system design](docs/SYSTEM_DESIGN.md), [data contract](docs/DATA_CONTRACT.md), [models and environment](docs/MODELS_AND_ENV.md), [algorithms](docs/ALGORITHMS.md), [hardware plan](docs/HARDWARE_PLAN.md) and [datasets](docs/DATASETS.md).
 
 ## Dashboard preview
 

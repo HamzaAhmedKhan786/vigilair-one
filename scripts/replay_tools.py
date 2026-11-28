@@ -79,7 +79,7 @@ def run_yolo(args):
 
     import cv2
     import ultralytics
-    from backend.detector import Detector
+    from backend.sensors.detector import Detector
 
     detector = Detector(str(weights), device=args.device, confidence=args.confidence)
     detector.load()

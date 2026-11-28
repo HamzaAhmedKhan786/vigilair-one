@@ -5,8 +5,8 @@ import json
 import math
 from pathlib import Path
 
-from backend.geometry import analyze_track
-from backend.replay import load_scenario
+from backend.tracking.geometry import analyze_track
+from backend.replay.scenario import load_scenario
 
 
 def evaluate(observations, horizon, tolerance):

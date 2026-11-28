@@ -23,7 +23,7 @@ ONNX Runtime or a vendor runtime can reduce latency on the provided edge hardwar
 1. Copy `.env.example` to `.env`.
 2. For the demo, leave `MODEL_PROVIDER=local` and `FEATHERLESS_API_KEY` empty.
 3. Create a Featherless key only if using the optional summary/model-comparison path, then set the key locally; never commit `.env`.
-4. Install Python dependencies with `python -m venv .venv` followed by `pip install -r requirements.txt`.
+4. Install Python dependencies with `python -m venv .venv` followed by `pip install -r backend/requirements.txt`.
 5. Start the API with `uvicorn backend.main:app --reload` or `scripts/run_demo.ps1` on Windows.
 
 ## Hardware inputs to expect

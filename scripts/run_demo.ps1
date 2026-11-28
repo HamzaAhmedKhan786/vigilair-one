@@ -11,7 +11,7 @@ try {
             python -m venv .venv
             if ($LASTEXITCODE -ne 0) { throw "Could not create the virtual environment" }
         }
-        & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+        & .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
         if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed" }
     }
     $python = if (Test-Path .venv\Scripts\python.exe) { ".\.venv\Scripts\python.exe" } else { "python" }

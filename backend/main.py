@@ -1,26 +1,26 @@
 import json
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from .config import get_settings
-from .replay import load_scenario
-from .risk_engine import assess_risk
-from .schemas import AudioObservation, Camera, EnvironmentObservation, GeoPoint, GlobalTrackObservation, HandoffRequest, IncidentReport, Observation, OperatorDecision, OwnshipState, SensorFusionRequest, Site
-from .agent import build_operator_brief
-from .hardware import observation_from_hardware
-from .tracker import TrackStore
-from .audio import extract_acoustic_features
-from .fusion import fuse_sensors
-from .hybrid_replay import FIXTURE as HYBRID_FIXTURE, evaluate as evaluate_hybrid, load_replay as load_hybrid_replay
-from .geometry import analyze_track
-from .resource_allocator import allocate
-from .calibration import load_calibrations
-from .decision_engine import decision_packet
-from .decision_store import DecisionStore
-from .geospatial import evaluate_handoff, haversine_m
-from .multisite import GlobalTrackStore
-from .model_integration.api import router as acoustic_model_router, visual_router
-from .research.api import router as research_router
-from .weather import WeatherService, WeatherUnavailable
+from backend.core.config import get_settings
+from backend.replay.scenario import load_scenario
+from backend.decision.risk_engine import assess_risk
+from backend.core.schemas import AudioObservation, Camera, EnvironmentObservation, GeoPoint, GlobalTrackObservation, HandoffRequest, IncidentReport, Observation, OperatorDecision, OwnshipState, SensorFusionRequest, Site
+from backend.decision.agent import build_operator_brief
+from backend.sensors.hardware import observation_from_hardware
+from backend.tracking.tracker import TrackStore
+from backend.sensors.audio import extract_acoustic_features
+from backend.sensors.fusion import fuse_sensors
+from backend.replay.hybrid import FIXTURE as HYBRID_FIXTURE, evaluate as evaluate_hybrid, load_replay as load_hybrid_replay
+from backend.tracking.geometry import analyze_track
+from backend.decision.resource_allocator import allocate
+from backend.tracking.calibration import load_calibrations
+from backend.decision.decision_engine import decision_packet
+from backend.decision.decision_store import DecisionStore
+from backend.tracking.geospatial import evaluate_handoff, haversine_m
+from backend.tracking.multisite import GlobalTrackStore
+from backend.model_integration.api import router as acoustic_model_router, visual_router
+from backend.research.api import router as research_router
+from backend.sensors.weather import WeatherService, WeatherUnavailable
 
 settings = get_settings()
 app = FastAPI(title="VIGILAIR ONE API", version="0.1.0", description="Decision-support API; no physical-control interface.")

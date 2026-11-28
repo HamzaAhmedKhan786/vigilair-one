@@ -4,8 +4,8 @@ import json
 import math
 from pathlib import Path
 
-from backend.geospatial import bearing_deg, haversine_m
-from backend.schemas import GeoPoint
+from backend.tracking.geospatial import bearing_deg, haversine_m
+from backend.core.schemas import GeoPoint
 from .hex_grid import adjacency, containing_zone, grid
 
 
