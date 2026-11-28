@@ -1,0 +1,16 @@
+{
+  "drone_AP50": 0.17814667489891187,
+  "drone_AP50_95": 0.0837140683444756,
+  "drone_precision_at_025": 0.6785714285714286,
+  "drone_recall_at_025": 0.06884057971014493,
+  "drone_f1_at_025": 0.125,
+  "tp": 19,
+  "fp": 9,
+  "fn": 257,
+  "validation_images": 422,
+  "confidence_cutoff": 0.25,
+  "box_iou_cutoff": 0.5,
+  "mean_inference_ms": 54.586661283138056,
+  "pipeline": "yolo",
+  "epochs": 1
+}

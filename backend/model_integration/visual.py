@@ -1,4 +1,4 @@
-"""Optional full RF-DETR Nano ONNX inference on approved still frames.
+"""Optional full RF-DETR Nano ONNX inference on uploaded or decoded frames.
 
 This requires the complete detector export with `dets` and `labels` outputs.
 The backbone-only export mentioned in the starter kit is insufficient.
@@ -28,18 +28,26 @@ def preprocess_image(data: bytes, size: int = 384) -> tuple[np.ndarray, tuple[in
         with Image.open(io.BytesIO(data)) as image:
             if image.format not in {"PNG", "JPEG"} or image.width > 4096 or image.height > 4096:
                 raise InvalidModelInput("Expected a PNG or JPEG frame no larger than 4096 x 4096")
-            width, height = image.size
-            rgb = image.convert("RGB").resize((size, size), Image.Resampling.BILINEAR)
-            values = np.asarray(rgb, dtype=np.float32) / 255.0
+            return preprocess_rgb(image.convert("RGB"), size)
     except (UnidentifiedImageError, OSError) as exc:
         raise InvalidModelInput("Invalid PNG or JPEG image") from exc
+
+
+def preprocess_rgb(image, size: int = 384) -> tuple[np.ndarray, tuple[int, int]]:
+    from PIL import Image
+
+    width, height = image.size
+    resized = image.resize((size, size), Image.Resampling.BILINEAR)
+    values = np.asarray(resized, dtype=np.float32) / 255.0
     tensor = np.transpose(values, (2, 0, 1))[None, ...]
     return np.ascontiguousarray((tensor - IMAGENET_MEAN) / IMAGENET_STD), (width, height)
 
 
 class RFDETRNanoModel:
     def __init__(self, path: Path, class_names: tuple[str, ...], *, expected_sha256: str | None = None,
-                 session_factory=None):
+                 session_factory=None, postprocess='none'):
+        if postprocess not in ('none','exclusive'):raise InvalidModelInput('Unknown RF-DETR postprocess mode')
+        self.postprocess=postprocess
         self.path = Path(path)
         self.class_names = tuple(name.strip() for name in class_names)
         if not self.class_names or any(not name for name in self.class_names) or len(set(self.class_names)) != len(self.class_names):
@@ -73,7 +81,10 @@ class RFDETRNanoModel:
                     import onnxruntime as ort
                 except ImportError as exc:
                     raise ModelUnavailable("Install onnxruntime to run RF-DETR Nano") from exc
-                factory = lambda path: ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+                options=ort.SessionOptions()
+                options.intra_op_num_threads=2;options.inter_op_num_threads=1
+                options.add_session_config_entry('session.intra_op.allow_spinning','0')
+                factory = lambda path: ort.InferenceSession(str(path), sess_options=options, providers=["CPUExecutionProvider"])
             try:
                 session = factory(self.path)
                 inputs = session.get_inputs()
@@ -91,9 +102,19 @@ class RFDETRNanoModel:
 
     def predict_image(self, data: bytes, *, confidence: float = 0.25,
                       top_k: int = 100, source: str = "submitted") -> dict:
+        return self._predict(preprocess_image(data), confidence, top_k, source)
+
+    def predict_frame(self, rgb: np.ndarray, *, confidence: float = 0.25) -> dict:
+        from PIL import Image
+
+        if rgb.ndim != 3 or rgb.shape[2] != 3 or rgb.dtype != np.uint8:
+            raise InvalidModelInput("Expected an 8-bit RGB frame")
+        return self._predict(preprocess_rgb(Image.fromarray(rgb)), confidence, 100, "recorded_frame")
+
+    def _predict(self, prepared, confidence: float, top_k: int, source: str) -> dict:
         if not math.isfinite(confidence) or not 0 <= confidence <= 1 or not 1 <= top_k <= 1000:
             raise InvalidModelInput("Confidence or top_k is out of range")
-        tensor, (width, height) = preprocess_image(data)
+        tensor, (width, height) = prepared
         self.load()
         with self._lock:
             started = perf_counter()
@@ -127,7 +148,11 @@ class RFDETRNanoModel:
             detections.append({"class_id": class_id, "class_name": self.class_names[class_id],
                                "confidence": round(score, 6),
                                "bbox_xyxy": [round(float(v), 2) for v in xyxy]})
-        return {"source": source, "model_kind": "rfdetr_nano_full_onnx",
+        if self.postprocess=='exclusive':
+            from ..small_object_refinement import reject_class_conflicts
+            target_ids=tuple(i for i,n in enumerate(self.class_names) if n.lower() in {'drone','uav','uas','quadcopter'})
+            detections=reject_class_conflicts(detections,target_ids)
+        return {"postprocess":self.postprocess,"source": source, "model_kind": "rfdetr_nano_full_onnx",
                 "model_sha256": self._sha256, "frame_width": width, "frame_height": height,
                 "detections": detections, "inference_ms": round(inference_ms, 3),
                 "inference_scope": "onnx_runtime_only"}

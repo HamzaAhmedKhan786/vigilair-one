@@ -20,7 +20,10 @@ from .geospatial import evaluate_handoff, haversine_m
 from .multisite import GlobalTrackStore
 from .model_integration.api import router as acoustic_model_router, visual_router
 from .research.api import router as research_router
+from .recorded_replay_api import router as recorded_replay_router
 from .weather import WeatherService, WeatherUnavailable
+from .model_lab_api import router as model_lab_router
+from .tracked_video_api import router as tracked_video_router
 
 settings = get_settings()
 app = FastAPI(title="VIGILAIR ONE API", version="0.1.0", description="Decision-support API; no physical-control interface.")
@@ -28,6 +31,9 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
 app.include_router(acoustic_model_router)
 app.include_router(visual_router)
 app.include_router(research_router)
+app.include_router(recorded_replay_router)
+app.include_router(model_lab_router)
+app.include_router(tracked_video_router)
 store = TrackStore()
 decisions = DecisionStore(settings.resolve(settings.decision_db_path))
 calibrations = load_calibrations(settings.resolve(settings.calibration_path))

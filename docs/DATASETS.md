@@ -14,7 +14,7 @@ VisDrone is useful for aerial-view object detection and multi-object tracking, b
 
 ## Local synthetic asset
 
-`public/demo/night-camera-synthetic.png` is an AI-generated synthetic frame created for this repository. It contains a small drone candidate and a bird candidate and can be redistributed with this project demo. It is not evidence of model accuracy.
+`dashboard/public/demo/night-camera-synthetic.png` is an AI-generated synthetic frame created for this repository. It contains a small drone candidate and a bird candidate and can be redistributed with this project demo. It is not evidence of model accuracy.
 
 ## Split policy
 

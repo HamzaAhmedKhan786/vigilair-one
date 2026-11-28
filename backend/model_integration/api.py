@@ -72,7 +72,7 @@ def configured_visual_model() -> RFDETRNanoModel | None:
         return None
     return RFDETRNanoModel(settings.resolve(settings.rfdetr_onnx_path),
                            tuple(settings.rfdetr_class_names.split(",")),
-                           expected_sha256=settings.rfdetr_onnx_sha256)
+                           expected_sha256=settings.rfdetr_onnx_sha256,postprocess=settings.rfdetr_postprocess)
 
 
 @visual_router.get("/status")

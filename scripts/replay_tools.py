@@ -26,8 +26,8 @@ def digest(path):
 def validate(bundle):
     if not isinstance(bundle, dict):
         raise ValueError("Replay bundle must be a JSON object")
-    if bundle.get("version") != 1 or bundle.get("source") not in {"yolo", "snn", "manual"}:
-        raise ValueError("Expected a version 1 replay with yolo, snn, or manual provenance")
+    if bundle.get("version") != 1 or bundle.get("source") not in {"yolo", "yolov8", "rfdetr", "snn", "manual"}:
+        raise ValueError("Expected a version 1 replay with detector or manual provenance")
     if not re.fullmatch(r"[0-9a-f]{64}", bundle.get("video_sha256", "")):
         raise ValueError("Invalid video SHA-256")
     if bundle["source"] != "manual" and not re.fullmatch(r"[0-9a-f]{64}", bundle.get("weights_sha256", "")):
@@ -140,7 +140,7 @@ def iou(a, b):
 
 
 def evaluate(prediction, truth):
-    if prediction["source"] not in {"yolo", "snn"} or truth["source"] != "manual":
+    if prediction["source"] not in {"yolo", "yolov8", "rfdetr", "snn"} or truth["source"] != "manual":
         raise ValueError("Expected model predictions and manual reference annotations")
     if any(prediction[key] != truth[key] for key in ("video_sha256", "width", "height", "fps")):
         raise ValueError("Replay video metadata does not match")

@@ -1,0 +1,6 @@
+numpy>=2.0,<3
+scipy>=1.14,<2
+torch>=2.5,<3
+torchvision>=0.20,<1
+
+snntorch>=1,<2

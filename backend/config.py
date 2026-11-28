@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +31,13 @@ class Settings(BaseSettings):
     rfdetr_onnx_path: str | None = None
     rfdetr_onnx_sha256: str | None = None
     rfdetr_class_names: str | None = None
+    rfdetr_refinement_mode: Literal['none','roi','anchored'] = 'none'
+    rfdetr_postprocess: Literal['none','exclusive'] = 'none'
+    replay_visual_image_size: int = 384
     tracker_type: str = "bytetrack"
+    replay_audio_weights: str = "audio_detector/out/drone_lif.pt"
+    replay_visual_weights: str | None = None
+    replay_visual_weights_sha256: str | None = None
     featherless_api_key: str | None = None
     featherless_base_url: str = "https://api.featherless.ai/v1"
     featherless_model: str = "zai-org/GLM-5.3-Flash"

@@ -4,18 +4,19 @@ Low-cost aerial awareness and operator decision support for critical-infrastruct
 
 **Overview** opens by default with the fictional MapLibre honeycomb, synthetic replay, incident queue, camera replay, local evidence preview and operator review. **Research Lab** offers virtual sensors, media uploads, annotations, WAV analysis, model-package readiness and mathematical validation. Both use shared application state and the same FastAPI services. Optional local camera and microphone toggles support hardware-free input checks; drone classification remains unavailable without validated model weights. See [Research demonstration](docs/RESEARCH_DEMO.md) for provenance, setup, endpoints and limits.
 
-Dashboard captures: [Overview 1440×900 dark 2D](docs/screenshots/overview-1440.png), [Overview 1920×1080 light 3D](docs/screenshots/overview-1920-light.png), [Research Lab dark 2D](docs/screenshots/research-1440.png), and [Research Lab light 3D](docs/screenshots/research-1920-light.png). Capture the running API and Vite app again with `node scripts/capture_research.mjs`.
+Dashboard captures: [Overview 1440×900 dark 2D](docs/screenshots/overview-1440.png), [Overview 1920×1080 light 3D](docs/screenshots/overview-1920-light.png), [Research Lab dark 2D](docs/screenshots/research-1440.png), and [Research Lab light 3D](docs/screenshots/research-1920-light.png). Capture the running API and Vite app again with `node dashboard/scripts/capture_research.mjs`.
 
 ## Run the demo
 
 Frontend:
 
 ```powershell
+cd dashboard
 npm install
 npm run dev
 ```
 
-Backend on Windows:
+Backend on Windows, in a second terminal at the project root:
 
 ```powershell
 Copy-Item .env.example .env
@@ -55,11 +56,23 @@ The local Challenge 05 adapter audits the organizer's train, validation and held
 
 Open **Video replay** in the console and select the original video and the version 1 replay JSON. Files are opened locally in the browser. The video must match the digest and metadata in the bundle. Boxes can include `track_id`, `camera_id`, and `observation_timestamp` to link to an existing observation in the selected site. Select a linked frame as evidence to include its reference in the incident JSON export. Raw video and the browser's evidence selection are not stored by the API.
 
+### Analyze a recorded MP4 and WAV
+
+Open **Video replay**, select a constant-frame-rate MP4 up to 30 seconds and 1080p, select its synchronized 16-bit PCM WAV if available, and click **Analyze recording**. The separate WAV supplies the audio input. Use the same start time for both files. The analysis works through a local FastAPI request and plays back the completed results alongside the video.
+
+An LIF score becomes available at the end of each audio window. Audio and video motion can both request a visual check. **Analysis timeline** shows the current audio decision, what requested the check, and whether the detector checked that frame. The playback view shows visual boxes and the selected tracker's IDs. Tracks are scoped to the recording and the continuous check interval. Their boxes use image pixels.
+
+The default visual pipeline is **RF-DETR Nano + IoU**. Choose **SNN only** under **Activation** to check video after an audio trigger. **SNN + motion fallback** also allows video motion to request a check. The first SNN result arrives after five seconds of audio. A five-second clip ends when that first score becomes available, so use a longer recording to see subsequent audio-triggered visual checks.
+
+The backend reads `audio_detector/out/drone_lif.pt` by default. For the visual models, follow the setup in [YOLO + ByteTrack](models/visual-replay/yolo-bytetrack/README.md) and [RF-DETR Nano + IoU](models/visual-replay/rfdetr-iou/README.md). Restart the backend after changing `.env`. The timeline marks visual checks unavailable until a compatible checkpoint is configured. The file-only replay saves no observations to the incident store.
+
+Select **Compare both** in **Video replay** to run the two pipelines on the same frames using the same audio and motion cues. Use **Overlay** to switch which pipeline's boxes and IDs are displayed at the current playback time. Mean check time includes preprocessing, model execution and tracking after the first check. To measure detection accuracy, attach a matching version 1 **manual** replay JSON with drone boxes and reviewed negative frames with empty `boxes` lists. The table reports precision, recall and F1 at box IoU 0.5 on those annotated frames. Gated skips count as misses when a reference drone box is present. Track ID counts describe the output and have no ground-truth identity comparison. Use held-out clips to compare the two pipelines.
+
 Operator decisions are stored in local SQLite at `DECISION_DB_PATH`. Reloading the same synthetic incident retrieves its history after restart. Track observations are still stored in memory.
 
 To score the forecast against a held-out observation in the same site and track, run `python -m scripts.evaluate_forecast data/scenario.json --horizon 10 --tolerance 1`. Review the sample count and input provenance before interpreting error. Sparse replay tracks may yield no comparable samples.
 
-Run the browser workflow test using `npm run test:browser`. Set `PLAYWRIGHT_CHANNEL=msedge` in the environment to use installed Edge, or install Playwright Chromium with `npx playwright install chromium`.
+From `dashboard`, run the browser workflow test using `npm run test:browser`. Set `PLAYWRIGHT_CHANNEL=msedge` in the environment to use installed Edge, or install Playwright Chromium with `npx playwright install chromium`.
 
 Run the complete local verification suite with:
 
@@ -92,7 +105,7 @@ The API caches each site for 15 minutes and clearly labels stale data during pro
 
 ## Repository map
 
-- `src/`: React operator console.
+- `dashboard/src/`: React operator console.
 - `backend/`: FastAPI service, schemas, replay, tracker, and risk engine.
 - `data/`: camera registry and synthetic observations.
 - `docs/SYSTEM_DESIGN.md`: architecture and scaling plan.
@@ -110,9 +123,9 @@ The API caches each site for 15 minutes and clearly labels stale data during pro
 
 [View the 1920 × 1080 screenshot](docs/screenshots/console-1920.png)
 
-The live-demo camera panel uses the project-owned synthetic frame at `public/demo/night-camera-synthetic.png` and overlays the drone and bird detections in the browser.
+The live-demo camera panel uses the project-owned synthetic frame at `dashboard/public/demo/night-camera-synthetic.png` and overlays the drone and bird detections in the browser.
 
-![Synthetic night camera source frame](public/demo/night-camera-synthetic.png)
+![Synthetic night camera source frame](dashboard/public/demo/night-camera-synthetic.png)
 
 
 ## Control boundary
