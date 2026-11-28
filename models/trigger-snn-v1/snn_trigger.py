@@ -1,13 +1,13 @@
 """Acoustic trigger SNN v1 (drone yes/no), self-contained inference.
 
 LIF spiking network (snntorch) that reads a 5 s, 16 kHz mono WAV and returns the probability
-that a drone is audible. Ensemble of 3 seeds; the decision threshold was chosen on the
+that a drone is audible. Single model (seed 0); the decision threshold was chosen on the
 Challenge 05 validation split so that all 13 validation drones are detected (recall 1.0).
 It is a high-recall pre-filter: false alarms are expected and must be filtered downstream (CNN / YOLO).
 
-Weights (snn_seed0.pt, snn_seed1.pt, snn_seed2.pt) are NOT in Git. Copy them into this folder
-and check them against package.json (sha256). They are plain tensor state dicts, loaded with
-torch.load(weights_only=True) and strict key checking.
+Weights: snn_seed0.pt (0.2 MB) in this folder, checked against package.json (sha256) on load.
+It is a plain tensor state dict, loaded with torch.load(weights_only=True) and strict key checking.
+The loader accepts several artifacts in package.json; their probabilities are then averaged (ensemble).
 
 Usage (from the repository root):
     python models/trigger-snn-v1/snn_trigger.py path/to/clip.wav [more.wav ...]
@@ -88,7 +88,7 @@ def load_ensemble(device: str = "cpu") -> list[TriggerSNN]:
     for artifact in PACKAGE["artifacts"]:
         path = HERE.parent / artifact["path"]
         if not path.is_file():
-            raise SystemExit(f"Missing weight file {path}. Copy it into {HERE} (not stored in Git).")
+            raise SystemExit(f"Missing weight file {path}. Run 'git lfs pull' or copy it into {HERE}.")
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != artifact["sha256"]:
             raise SystemExit(f"Checksum mismatch for {path.name}: {digest}")

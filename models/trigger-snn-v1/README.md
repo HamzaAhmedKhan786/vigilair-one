@@ -4,8 +4,7 @@ A spiking neural network (LIF neurons, snntorch) that listens to 5-second audio 
 It is meant as an always-on, high-recall **pre-filter**: it should never miss a drone, and false alarms are expected.
 A second stage (CNN / YOLO / operator) filters them out before the camera is used.
 
-**Weights are included in this folder** (3 × 0.2 MB). That deliberately deviates from the repo rule of keeping weights out of Git,
-because they are tiny and this makes the package usable right after cloning. SHA256 checksums are in `package.json` and are checked on load.
+**The weights are included in this folder** (`snn_seed0.pt`, 0.2 MB). The SHA256 checksum is in `package.json` and is checked on load.
 
 ## Quick start
 
@@ -32,18 +31,20 @@ prob = predict(models, read_clip(path).unsqueeze(0))[0]
 2. Each time step feeds **Linear → 256 LIF neurons** (learned decay β, surrogate-gradient training).
 3. A non-spiking LIF readout integrates over time. Its value is averaged per **1-second window**, and the **loudest window** decides.
    A drone only has to be audible for one second of the clip.
-4. **3 models** (seeds 0, 1, 2) are averaged. Wake if the probability is ≥ **0.5154**.
+4. Wake if the probability is ≥ **0.6331**. One model (seed 0). An ensemble of the 3 training seeds was slightly better
+   (F1 0.70, 11 false alarms), but needs 3× the compute, so it was left out for efficiency.
 
-Each model has 16,899 parameters. Training used only the Challenge 05 train split (276 clips), with augmentation against microphone/codec
+The model has 16,899 parameters (about 4 million multiply-adds per 5-second clip). Training used only the Challenge 05 train split (276 clips), with augmentation against microphone/codec
 domain shift: mixed-in background noise, random gain ±12 dB, AGC simulation, low-pass 2.5–7 kHz, lossy-codec artifacts and light SpecAugment.
 
 ## Results on Challenge 05 `valid/` (56 clips, 13 drones)
 
 | Recall | Precision | F1 | False alarms | Camera on |
 |---|---|---|---|---|
-| **1.00 (13/13)** | 0.54 | 0.70 | 11 of 43 | 43 % |
+| **1.00 (13/13)** | 0.52 | 0.68 | 12 of 43 | 45 % |
 
-- Under simulated domain shift (AGC, gain, low-pass, codec, background) at the same threshold, all 13 drones are still detected.
+- Under simulated domain shift (AGC, gain, low-pass, codec, background) at the same threshold, all 13 drones were still detected
+  (measured for all 3 training seeds).
 - **Limitations:**
   - Threshold and epochs were chosen on `valid/`, so these numbers are optimistic. There is no labelled independent test set.
   - With only 13 drones, single clips move the numbers a lot.
@@ -55,4 +56,4 @@ domain shift: mixed-in background noise, random gain ±12 dB, AGC simulation, lo
 ## Provenance
 
 - Data: EDTH Berlin 2026 Challenge 05 pack (official train/valid split). License not stated by organizers, hackathon use only.
-- Training code and experiments: separate `audio-models` project, tag `v1-challenge-only`, run `snn_wav_enc_v1/c00`.
+- Training code and experiments: separate `audio-models` project, tag `v1-challenge-only`, run `snn_wav_enc_v1/c00`, seed 0.
