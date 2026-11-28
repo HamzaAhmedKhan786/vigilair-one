@@ -1,0 +1,68 @@
+{
+  "candidate": "rfdetr-final-exclusive",
+  "weights": "artifacts\\improvement\\rfdetr-final-onnx\\rfdetr-nano.onnx",
+  "sha256": "04d666f2c65133840a022267d51d2de18c2e3e7e4c626051a36630e73f3df090",
+  "resolution": 384,
+  "refinement": "none",
+  "postprocess": "exclusive",
+  "splits": {
+    "validation": {
+      "boxes": {
+        "drone_AP50": 0.460850994234457,
+        "drone_AP50_95": 0.19205010918858478,
+        "drone_precision_at_025": 0.6269230769230769,
+        "drone_recall_at_025": 0.5905797101449275,
+        "drone_f1_at_025": 0.6082089552238806,
+        "tp": 163,
+        "fp": 97,
+        "fn": 113
+      },
+      "image_presence": {
+        "n": 422,
+        "accuracy": 0.8341232227488151,
+        "precision": 0.8784313725490196,
+        "recall": 0.8517110266159695,
+        "f1": 0.8648648648648649,
+        "specificity": 0.8050314465408805,
+        "balanced_accuracy": 0.828371236578425,
+        "false_positive_rate": 0.1949685534591195,
+        "false_negative_rate": 0.1482889733840304,
+        "tp": 224,
+        "tn": 128,
+        "fp": 31,
+        "fn": 39
+      },
+      "mean_inference_ms": 305.7856294526962,
+      "timing_note": "Reuses identical detector pass; final warm runtime benchmark includes conflict rejection."
+    },
+    "train": {
+      "boxes": {
+        "drone_AP50": 0.9601946993564351,
+        "drone_AP50_95": 0.6772504754980615,
+        "drone_precision_at_025": 0.9358552631578947,
+        "drone_recall_at_025": 0.9611486486486487,
+        "drone_f1_at_025": 0.9483333333333334,
+        "tp": 569,
+        "fp": 39,
+        "fn": 23
+      },
+      "image_presence": {
+        "n": 859,
+        "accuracy": 0.9871944121071012,
+        "precision": 0.9898819561551433,
+        "recall": 0.9915540540540541,
+        "f1": 0.9907172995780591,
+        "specificity": 0.9775280898876404,
+        "balanced_accuracy": 0.9845410719708472,
+        "false_positive_rate": 0.02247191011235955,
+        "false_negative_rate": 0.008445945945945946,
+        "tp": 587,
+        "tn": 261,
+        "fp": 6,
+        "fn": 5
+      },
+      "mean_inference_ms": 445.725664103147,
+      "timing_note": "Reuses identical detector pass; final warm runtime benchmark includes conflict rejection."
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "video_groups": {
+    "15": {
+      "images": 74,
+      "targets": 87,
+      "tp": 41,
+      "fp": 12,
+      "fn": 46
+    },
+    "16": {
+      "images": 75,
+      "targets": 75,
+      "tp": 4,
+      "fp": 68,
+      "fn": 71
+    },
+    "17": {
+      "images": 39,
+      "targets": 39,
+      "tp": 39,
+      "fp": 0,
+      "fn": 0
+    },
+    "18": {
+      "images": 75,
+      "targets": 75,
+      "tp": 66,
+      "fp": 5,
+      "fn": 9
+    },
+    "19": {
+      "images": 36,
+      "targets": 0,
+      "tp": 0,
+      "fp": 53,
+      "fn": 0
+    },
+    "20": {
+      "images": 75,
+      "targets": 0,
+      "tp": 0,
+      "fp": 66,
+      "fn": 0
+    },
+    "21": {
+      "images": 24,
+      "targets": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "22": {
+      "images": 24,
+      "targets": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "size_groups": {
+    "under_16px": {
+      "targets": 239,
+      "tp": 119,
+      "fn": 120
+    },
+    "at_least_16px": {
+      "targets": 37,
+      "tp": 31,
+      "fn": 6
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "candidate": "rfdetr-anchored-exclusive",
+  "postprocess": "exclusive",
+  "splits": {
+    "validation": {
+      "boxes": {
+        "drone_AP50": 0.5140522287243595,
+        "drone_AP50_95": 0.2536820523661477,
+        "drone_precision_at_025": 0.5170454545454546,
+        "drone_recall_at_025": 0.6594202898550725,
+        "drone_f1_at_025": 0.5796178343949044,
+        "tp": 182,
+        "fp": 170,
+        "fn": 94
+      },
+      "image_presence": {
+        "n": 422,
+        "accuracy": 0.8388625592417062,
+        "precision": 0.8350515463917526,
+        "recall": 0.9239543726235742,
+        "f1": 0.8772563176895307,
+        "specificity": 0.6981132075471698,
+        "balanced_accuracy": 0.8110337900853719,
+        "false_positive_rate": 0.3018867924528302,
+        "false_negative_rate": 0.07604562737642585,
+        "tp": 243,
+        "tn": 111,
+        "fp": 48,
+        "fn": 20
+      }
+    }
+  },
+  "weights": "models/visual-replay/rfdetr-iou/drone-rfdetr-nano.onnx",
+  "resolution": 384,
+  "refinement": "anchored"
+}

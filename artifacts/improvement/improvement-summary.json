@@ -1,0 +1,604 @@
+{
+  "baseline": [
+    {
+      "pipeline": "yolov8",
+      "name": "YOLOv8n + ByteTrack",
+      "splits": {
+        "train": {
+          "image_presence": {
+            "n": 859,
+            "accuracy": 0.6507566938300349,
+            "precision": 0.8146551724137931,
+            "recall": 0.6385135135135135,
+            "f1": 0.7159090909090909,
+            "specificity": 0.6779026217228464,
+            "balanced_accuracy": 0.65820806761818,
+            "false_positive_rate": 0.32209737827715357,
+            "false_negative_rate": 0.3614864864864865,
+            "tp": 378,
+            "tn": 181,
+            "fp": 86,
+            "fn": 214
+          },
+          "boxes": {
+            "drone_AP50": 0.5673187256450586,
+            "drone_AP50_95": 0.35419053103745385,
+            "drone_precision_at_025": 0.7047817047817048,
+            "drone_recall_at_025": 0.5726351351351351,
+            "drone_f1_at_025": 0.6318732525629077,
+            "tp": 339,
+            "fp": 142,
+            "fn": 253
+          },
+          "images": 859,
+          "drone_boxes": 592
+        },
+        "validation": {
+          "image_presence": {
+            "n": 422,
+            "accuracy": 0.43838862559241704,
+            "precision": 0.5677083333333334,
+            "recall": 0.4144486692015209,
+            "f1": 0.47912087912087914,
+            "specificity": 0.4779874213836478,
+            "balanced_accuracy": 0.44621804529258435,
+            "false_positive_rate": 0.5220125786163522,
+            "false_negative_rate": 0.5855513307984791,
+            "tp": 109,
+            "tn": 76,
+            "fp": 83,
+            "fn": 154
+          },
+          "boxes": {
+            "drone_AP50": 0.1512339518290881,
+            "drone_AP50_95": 0.04339663575366477,
+            "drone_precision_at_025": 0.38308457711442784,
+            "drone_recall_at_025": 0.27898550724637683,
+            "drone_f1_at_025": 0.3228511530398323,
+            "tp": 77,
+            "fp": 124,
+            "fn": 199
+          },
+          "images": 422,
+          "drone_boxes": 276
+        }
+      },
+      "test": null,
+      "test_note": "328 official test images have no ground-truth box labels.",
+      "epochs": 1,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "resolution": 384,
+      "threads": 2,
+      "mean_inference_ms": 42.40057756063915,
+      "runtime": "PyTorch CPU",
+      "model_mb": 6.160928726196289,
+      "checkpoint_sha256": "13f143fa3171243af33ed054ae77b69a72a9ca38adc944dde5bd73f4e19ad4f0",
+      "tracking_accuracy_measured": false,
+      "drone_AP50": 0.1512339518290881,
+      "drone_AP50_95": 0.04339663575366477,
+      "drone_precision_at_025": 0.38308457711442784,
+      "drone_recall_at_025": 0.27898550724637683,
+      "drone_f1_at_025": 0.3228511530398323,
+      "tp": 77,
+      "fp": 124,
+      "fn": 199
+    },
+    {
+      "pipeline": "yolo",
+      "name": "YOLO26n + ByteTrack",
+      "splits": {
+        "train": {
+          "image_presence": {
+            "n": 859,
+            "accuracy": 0.40162980209545984,
+            "precision": 0.7910447761194029,
+            "recall": 0.17905405405405406,
+            "f1": 0.29201101928374656,
+            "specificity": 0.8951310861423221,
+            "balanced_accuracy": 0.5370925700981881,
+            "false_positive_rate": 0.10486891385767791,
+            "false_negative_rate": 0.8209459459459459,
+            "tp": 106,
+            "tn": 239,
+            "fp": 28,
+            "fn": 486
+          },
+          "boxes": {
+            "drone_AP50": 0.3715161770348099,
+            "drone_AP50_95": 0.22862162088501034,
+            "drone_precision_at_025": 0.7777777777777778,
+            "drone_recall_at_025": 0.17736486486486486,
+            "drone_f1_at_025": 0.28885832187070154,
+            "tp": 105,
+            "fp": 30,
+            "fn": 487
+          },
+          "images": 859,
+          "drone_boxes": 592
+        },
+        "validation": {
+          "image_presence": {
+            "n": 422,
+            "accuracy": 0.4004739336492891,
+            "precision": 0.6785714285714286,
+            "recall": 0.07224334600760456,
+            "f1": 0.13058419243986255,
+            "specificity": 0.9433962264150944,
+            "balanced_accuracy": 0.5078197862113495,
+            "false_positive_rate": 0.05660377358490566,
+            "false_negative_rate": 0.9277566539923955,
+            "tp": 19,
+            "tn": 150,
+            "fp": 9,
+            "fn": 244
+          },
+          "boxes": {
+            "drone_AP50": 0.17814667489891187,
+            "drone_AP50_95": 0.0837140683444756,
+            "drone_precision_at_025": 0.6785714285714286,
+            "drone_recall_at_025": 0.06884057971014493,
+            "drone_f1_at_025": 0.125,
+            "tp": 19,
+            "fp": 9,
+            "fn": 257
+          },
+          "images": 422,
+          "drone_boxes": 276
+        }
+      },
+      "test": null,
+      "test_note": "328 official test images have no ground-truth box labels.",
+      "epochs": 1,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "resolution": 384,
+      "threads": 2,
+      "mean_inference_ms": 123.97319522962641,
+      "runtime": "PyTorch CPU",
+      "model_mb": 5.161198616027832,
+      "checkpoint_sha256": "1836d609ea498de5c8e9b6b97a7c04d7734dafae4813ca792a76a3a92f3a46a3",
+      "tracking_accuracy_measured": false,
+      "drone_AP50": 0.17814667489891187,
+      "drone_AP50_95": 0.0837140683444756,
+      "drone_precision_at_025": 0.6785714285714286,
+      "drone_recall_at_025": 0.06884057971014493,
+      "drone_f1_at_025": 0.125,
+      "tp": 19,
+      "fp": 9,
+      "fn": 257
+    },
+    {
+      "pipeline": "rfdetr",
+      "name": "RF-DETR Nano + IoU",
+      "splits": {
+        "train": {
+          "image_presence": {
+            "n": 859,
+            "accuracy": 0.9604190919674039,
+            "precision": 0.952922077922078,
+            "recall": 0.9915540540540541,
+            "f1": 0.9718543046357616,
+            "specificity": 0.8913857677902621,
+            "balanced_accuracy": 0.941469910922158,
+            "false_positive_rate": 0.10861423220973783,
+            "false_negative_rate": 0.008445945945945946,
+            "tp": 587,
+            "tn": 238,
+            "fp": 29,
+            "fn": 5
+          },
+          "boxes": {
+            "drone_AP50": 0.9034595613980263,
+            "drone_AP50_95": 0.5831120040035614,
+            "drone_precision_at_025": 0.838810641627543,
+            "drone_recall_at_025": 0.9054054054054054,
+            "drone_f1_at_025": 0.8708367181153533,
+            "tp": 536,
+            "fp": 103,
+            "fn": 56
+          },
+          "images": 859,
+          "drone_boxes": 592
+        },
+        "validation": {
+          "image_presence": {
+            "n": 422,
+            "accuracy": 0.6777251184834123,
+            "precision": 0.6918429003021148,
+            "recall": 0.870722433460076,
+            "f1": 0.7710437710437711,
+            "specificity": 0.3584905660377358,
+            "balanced_accuracy": 0.6146064997489059,
+            "false_positive_rate": 0.6415094339622641,
+            "false_negative_rate": 0.12927756653992395,
+            "tp": 229,
+            "tn": 57,
+            "fp": 102,
+            "fn": 34
+          },
+          "boxes": {
+            "drone_AP50": 0.40926940749824087,
+            "drone_AP50_95": 0.1803414447718126,
+            "drone_precision_at_025": 0.423728813559322,
+            "drone_recall_at_025": 0.5434782608695652,
+            "drone_f1_at_025": 0.47619047619047616,
+            "tp": 150,
+            "fp": 204,
+            "fn": 126
+          },
+          "images": 422,
+          "drone_boxes": 276
+        }
+      },
+      "test": null,
+      "test_note": "328 official test images have no ground-truth box labels.",
+      "epochs": 1,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "resolution": 384,
+      "threads": 2,
+      "mean_inference_ms": 673.2551280689077,
+      "runtime": "ONNX Runtime CPU",
+      "model_mb": 102.65909099578857,
+      "checkpoint_sha256": "1d83f1a1b5f8eaa7a388654447a7447e725cf460f6d612da58f77a9222313417",
+      "tracking_accuracy_measured": false,
+      "drone_AP50": 0.40926940749824087,
+      "drone_AP50_95": 0.1803414447718126,
+      "drone_precision_at_025": 0.423728813559322,
+      "drone_recall_at_025": 0.5434782608695652,
+      "drone_f1_at_025": 0.47619047619047616,
+      "tp": 150,
+      "fp": 204,
+      "fn": 126
+    }
+  ],
+  "selected": [
+    {
+      "pipeline": "yolov8",
+      "name": "YOLOv8n + ByteTrack",
+      "splits": {
+        "train": {
+          "image_presence": {
+            "n": 859,
+            "accuracy": 0.6507566938300349,
+            "precision": 0.8146551724137931,
+            "recall": 0.6385135135135135,
+            "f1": 0.7159090909090909,
+            "specificity": 0.6779026217228464,
+            "balanced_accuracy": 0.65820806761818,
+            "false_positive_rate": 0.32209737827715357,
+            "false_negative_rate": 0.3614864864864865,
+            "tp": 378,
+            "tn": 181,
+            "fp": 86,
+            "fn": 214
+          },
+          "boxes": {
+            "drone_AP50": 0.5673187256450586,
+            "drone_AP50_95": 0.35419053103745385,
+            "drone_precision_at_025": 0.7047817047817048,
+            "drone_recall_at_025": 0.5726351351351351,
+            "drone_f1_at_025": 0.6318732525629077,
+            "tp": 339,
+            "fp": 142,
+            "fn": 253
+          },
+          "images": 859,
+          "drone_boxes": 592
+        },
+        "validation": {
+          "image_presence": {
+            "n": 422,
+            "accuracy": 0.43838862559241704,
+            "precision": 0.5677083333333334,
+            "recall": 0.4144486692015209,
+            "f1": 0.47912087912087914,
+            "specificity": 0.4779874213836478,
+            "balanced_accuracy": 0.44621804529258435,
+            "false_positive_rate": 0.5220125786163522,
+            "false_negative_rate": 0.5855513307984791,
+            "tp": 109,
+            "tn": 76,
+            "fp": 83,
+            "fn": 154
+          },
+          "boxes": {
+            "drone_AP50": 0.1512339518290881,
+            "drone_AP50_95": 0.04339663575366477,
+            "drone_precision_at_025": 0.38308457711442784,
+            "drone_recall_at_025": 0.27898550724637683,
+            "drone_f1_at_025": 0.3228511530398323,
+            "tp": 77,
+            "fp": 124,
+            "fn": 199
+          },
+          "images": 422,
+          "drone_boxes": 276
+        }
+      },
+      "test": null,
+      "test_note": "328 official test images have no ground-truth box labels.",
+      "epochs": 1,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "resolution": 384,
+      "threads": 2,
+      "mean_inference_ms": 42.40057756063915,
+      "runtime": "PyTorch CPU",
+      "model_mb": 6.160928726196289,
+      "checkpoint_sha256": "13f143fa3171243af33ed054ae77b69a72a9ca38adc944dde5bd73f4e19ad4f0",
+      "tracking_accuracy_measured": false,
+      "drone_AP50": 0.1512339518290881,
+      "drone_AP50_95": 0.04339663575366477,
+      "drone_precision_at_025": 0.38308457711442784,
+      "drone_recall_at_025": 0.27898550724637683,
+      "drone_f1_at_025": 0.3228511530398323,
+      "tp": 77,
+      "fp": 124,
+      "fn": 199,
+      "latency_method": "Warm CPU samples with tracker; two threads. Capture and request time excluded."
+    },
+    {
+      "pipeline": "yolo",
+      "name": "YOLO26n + ByteTrack \u00b7 refined",
+      "splits": {
+        "train": {
+          "boxes": {
+            "drone_AP50": 0.8001308451147112,
+            "drone_AP50_95": 0.5100517354671574,
+            "drone_precision_at_025": 0.8791423001949318,
+            "drone_recall_at_025": 0.7618243243243243,
+            "drone_f1_at_025": 0.816289592760181,
+            "tp": 451,
+            "fp": 62,
+            "fn": 141
+          },
+          "image_presence": {
+            "n": 859,
+            "accuracy": 0.8870779976717112,
+            "precision": 0.9900990099009901,
+            "recall": 0.8445945945945946,
+            "f1": 0.9115770282588879,
+            "specificity": 0.9812734082397003,
+            "balanced_accuracy": 0.9129340014171474,
+            "false_positive_rate": 0.018726591760299626,
+            "false_negative_rate": 0.1554054054054054,
+            "tp": 500,
+            "tn": 262,
+            "fp": 5,
+            "fn": 92
+          },
+          "mean_inference_ms": 76.89979545426628,
+          "images": 859,
+          "drone_boxes": 592
+        },
+        "validation": {
+          "boxes": {
+            "drone_AP50": 0.46846307137243953,
+            "drone_AP50_95": 0.23408313529271157,
+            "drone_precision_at_025": 0.6739130434782609,
+            "drone_recall_at_025": 0.4492753623188406,
+            "drone_f1_at_025": 0.5391304347826087,
+            "tp": 124,
+            "fp": 60,
+            "fn": 152
+          },
+          "image_presence": {
+            "n": 422,
+            "accuracy": 0.7298578199052133,
+            "precision": 0.9116022099447514,
+            "recall": 0.6273764258555133,
+            "f1": 0.7432432432432432,
+            "specificity": 0.89937106918239,
+            "balanced_accuracy": 0.7633737475189517,
+            "false_positive_rate": 0.10062893081761007,
+            "false_negative_rate": 0.3726235741444867,
+            "tp": 165,
+            "tn": 143,
+            "fp": 16,
+            "fn": 98
+          },
+          "mean_inference_ms": 59.24227149552066,
+          "images": 422,
+          "drone_boxes": 276
+        },
+        "test": null
+      },
+      "test": null,
+      "test_note": "328 official test images have no ground-truth box labels.",
+      "epochs": 5,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "resolution": 512,
+      "threads": 2,
+      "mean_inference_ms": 59.24227149552066,
+      "runtime": "PyTorch CPU",
+      "model_mb": 5.171208381652832,
+      "checkpoint_sha256": "1be49841c9ac5f1be44dde982b109a6ccfd4d87b9e4b8c7dbe0a881ecfe164bf",
+      "tracking_accuracy_measured": false,
+      "drone_AP50": 0.46846307137243953,
+      "drone_AP50_95": 0.23408313529271157,
+      "drone_precision_at_025": 0.6739130434782609,
+      "drone_recall_at_025": 0.4492753623188406,
+      "drone_f1_at_025": 0.5391304347826087,
+      "tp": 124,
+      "fp": 60,
+      "fn": 152,
+      "refinement": "none",
+      "postprocess": "none",
+      "weights": "models/visual-replay/yolo-bytetrack/drone-yolo26n-refined.pt",
+      "improvement": {
+        "baseline_AP50": 0.17814667489891187,
+        "baseline_AP50_95": 0.0837140683444756,
+        "baseline_FP": 9,
+        "baseline_FN": 257,
+        "candidate": "yolo26-refined",
+        "validation_used_for_selection": true,
+        "note": "Development validation used to compare variants; no labeled independent test available."
+      },
+      "training": {
+        "initial_checkpoint_epochs": 1,
+        "fine_tune_max_epochs": 8,
+        "fine_tune_completed_epochs": 7,
+        "selected_fine_tune_epoch": 4,
+        "frozen_backbone_layers": 10,
+        "learning_rate": 0.0003,
+        "method": "512 px AdamW fine-tuning; early stopping after seven extra epochs; best checkpoint at extra epoch four."
+      },
+      "latency_method": "Warm CPU samples with tracker; two threads. Capture and request time excluded."
+    },
+    {
+      "pipeline": "rfdetr",
+      "name": "RF-DETR Nano + IoU \u00b7 refined",
+      "splits": {
+        "validation": {
+          "boxes": {
+            "drone_AP50": 0.460850994234457,
+            "drone_AP50_95": 0.19205010918858478,
+            "drone_precision_at_025": 0.6269230769230769,
+            "drone_recall_at_025": 0.5905797101449275,
+            "drone_f1_at_025": 0.6082089552238806,
+            "tp": 163,
+            "fp": 97,
+            "fn": 113
+          },
+          "image_presence": {
+            "n": 422,
+            "accuracy": 0.8341232227488151,
+            "precision": 0.8784313725490196,
+            "recall": 0.8517110266159695,
+            "f1": 0.8648648648648649,
+            "specificity": 0.8050314465408805,
+            "balanced_accuracy": 0.828371236578425,
+            "false_positive_rate": 0.1949685534591195,
+            "false_negative_rate": 0.1482889733840304,
+            "tp": 224,
+            "tn": 128,
+            "fp": 31,
+            "fn": 39
+          },
+          "mean_inference_ms": 305.7856294526962,
+          "timing_note": "Reuses identical detector pass; final warm runtime benchmark includes conflict rejection.",
+          "images": 422,
+          "drone_boxes": 276
+        },
+        "train": {
+          "boxes": {
+            "drone_AP50": 0.9601946993564351,
+            "drone_AP50_95": 0.6772504754980615,
+            "drone_precision_at_025": 0.9358552631578947,
+            "drone_recall_at_025": 0.9611486486486487,
+            "drone_f1_at_025": 0.9483333333333334,
+            "tp": 569,
+            "fp": 39,
+            "fn": 23
+          },
+          "image_presence": {
+            "n": 859,
+            "accuracy": 0.9871944121071012,
+            "precision": 0.9898819561551433,
+            "recall": 0.9915540540540541,
+            "f1": 0.9907172995780591,
+            "specificity": 0.9775280898876404,
+            "balanced_accuracy": 0.9845410719708472,
+            "false_positive_rate": 0.02247191011235955,
+            "false_negative_rate": 0.008445945945945946,
+            "tp": 587,
+            "tn": 261,
+            "fp": 6,
+            "fn": 5
+          },
+          "mean_inference_ms": 445.725664103147,
+          "timing_note": "Reuses identical detector pass; final warm runtime benchmark includes conflict rejection.",
+          "images": 859,
+          "drone_boxes": 592
+        },
+        "test": null
+      },
+      "test": null,
+      "test_note": "328 official test images have no ground-truth box labels.",
+      "epochs": 3,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "resolution": 384,
+      "threads": 2,
+      "mean_inference_ms": 305.7856294526962,
+      "runtime": "ONNX Runtime CPU",
+      "model_mb": 102.65909099578857,
+      "checkpoint_sha256": "04d666f2c65133840a022267d51d2de18c2e3e7e4c626051a36630e73f3df090",
+      "tracking_accuracy_measured": false,
+      "drone_AP50": 0.460850994234457,
+      "drone_AP50_95": 0.19205010918858478,
+      "drone_precision_at_025": 0.6269230769230769,
+      "drone_recall_at_025": 0.5905797101449275,
+      "drone_f1_at_025": 0.6082089552238806,
+      "tp": 163,
+      "fp": 97,
+      "fn": 113,
+      "refinement": "none",
+      "postprocess": "exclusive",
+      "weights": "models/visual-replay/rfdetr-iou/drone-rfdetr-nano-refined.onnx",
+      "improvement": {
+        "baseline_AP50": 0.40926940749824087,
+        "baseline_AP50_95": 0.1803414447718126,
+        "baseline_FP": 204,
+        "baseline_FN": 126,
+        "candidate": "rfdetr-final-exclusive",
+        "validation_used_for_selection": true,
+        "note": "Development validation used to compare variants; no labeled independent test available."
+      },
+      "training": {
+        "initial_checkpoint_epochs": 1,
+        "fine_tune_completed_epochs": 3,
+        "selected_fine_tune_epoch": 2,
+        "encoder_frozen": true,
+        "training_query_groups": 1,
+        "learning_rate": 5e-05,
+        "method": "Frozen encoder; three extra fine-tune epochs; selected best native validation checkpoint, then evaluated drone-only class-conflict rejection."
+      },
+      "latency_method": "Warm CPU samples with tracker; two threads. Capture and request time excluded."
+    }
+  ],
+  "optional_modes": {
+    "rfdetr_anchored": {
+      "candidate": "rfdetr-selected-quality",
+      "weights": "artifacts\\improvement\\rfdetr-final-onnx\\rfdetr-nano.onnx",
+      "sha256": "04d666f2c65133840a022267d51d2de18c2e3e7e4c626051a36630e73f3df090",
+      "resolution": 384,
+      "refinement": "anchored",
+      "postprocess": "exclusive",
+      "splits": {
+        "validation": {
+          "boxes": {
+            "drone_AP50": 0.5745075327117309,
+            "drone_AP50_95": 0.27126085693432417,
+            "drone_precision_at_025": 0.6071428571428571,
+            "drone_recall_at_025": 0.677536231884058,
+            "drone_f1_at_025": 0.6404109589041096,
+            "tp": 187,
+            "fp": 121,
+            "fn": 89
+          },
+          "image_presence": {
+            "n": 422,
+            "accuracy": 0.8317535545023697,
+            "precision": 0.8478260869565217,
+            "recall": 0.8897338403041825,
+            "f1": 0.8682745825602969,
+            "specificity": 0.7358490566037735,
+            "balanced_accuracy": 0.812791448453978,
+            "false_positive_rate": 0.2641509433962264,
+            "false_negative_rate": 0.11026615969581749,
+            "tp": 234,
+            "tn": 117,
+            "fp": 42,
+            "fn": 29
+          },
+          "mean_inference_ms": 805.7823168635623
+        }
+      }
+    }
+  },
+  "test_labels_available": false
+}

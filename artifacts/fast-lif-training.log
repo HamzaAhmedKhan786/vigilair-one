@@ -1,0 +1,51 @@
+Epoch 1 tuning loss 1.1474
+Epoch 6 tuning loss 1.0807
+Epoch 11 tuning loss 1.0532
+Epoch 16 tuning loss 1.04
+Epoch 21 tuning loss 0.9966
+Epoch 26 tuning loss 1.0091
+Epoch 31 tuning loss 1.019
+Epoch 36 tuning loss 0.9983
+Epoch 41 tuning loss 1.0608
+Epoch 46 tuning loss 1.0179
+Epoch 51 tuning loss 0.9995
+Epoch 56 tuning loss 0.9948
+{
+  "id": "lif250",
+  "name": "LIF SNN \u00b7 250 ms",
+  "window_s": 0.25,
+  "hop_s": 0.1,
+  "threshold": 0.9300000000000004,
+  "fit_clips": 221,
+  "tuning_clips": 55,
+  "validation_clips": 56,
+  "best_epoch": 47,
+  "max_epochs": 60,
+  "synthetic_training_negatives": 600,
+  "tuning": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 10,
+    "tn": 38,
+    "precision": 1.0,
+    "recall": 0.4117647058823529,
+    "f1": 0.5833333333333334,
+    "accuracy": 0.8181818181818182,
+    "false_positive_clip_rate": 0.0
+  },
+  "validation": {
+    "tp": 8,
+    "fp": 5,
+    "fn": 5,
+    "tn": 38,
+    "precision": 0.6153846153846154,
+    "recall": 0.6153846153846154,
+    "f1": 0.6153846153846154,
+    "accuracy": 0.8214285714285714,
+    "false_positive_clip_rate": 0.11627906976744186
+  },
+  "seconds": 73.4654832999804,
+  "protocol": "Clip labels are weak labels for short crops. Validation reports whether a 5-second clip produces a sustained wake from 250 ms windows with 100 ms hops. Threshold minimizes tuning false-positive clips first. No live room audio was available during training.",
+  "checkpoint_sha256": "64e3797594fc7144b6955d10aa8e62691ce4fb771fc9a4e313faefacaedd28d5",
+  "mean_inference_ms": 2.4608599982457235
+}

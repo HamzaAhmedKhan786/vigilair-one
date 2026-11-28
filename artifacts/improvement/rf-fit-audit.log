@@ -1,0 +1,81 @@
+rfdetr-final train 0 / 859
+rfdetr-final train 50 / 859
+rfdetr-final train 100 / 859
+rfdetr-final train 150 / 859
+rfdetr-final train 200 / 859
+rfdetr-final train 250 / 859
+rfdetr-final train 300 / 859
+rfdetr-final train 350 / 859
+rfdetr-final train 400 / 859
+rfdetr-final train 450 / 859
+rfdetr-final train 500 / 859
+rfdetr-final train 550 / 859
+rfdetr-final train 600 / 859
+rfdetr-final train 650 / 859
+rfdetr-final train 700 / 859
+rfdetr-final train 750 / 859
+rfdetr-final train 800 / 859
+rfdetr-final train 850 / 859
+{"validation": {"boxes": {"drone_AP50": 0.47672579690176176, "drone_AP50_95": 0.19848669533241928, "drone_precision_at_025": 0.5123456790123457, "drone_recall_at_025": 0.6014492753623188, "drone_f1_at_025": 0.5533333333333333, "tp": 166, "fp": 158, "fn": 110}, "image_presence": {"n": 422, "accuracy": 0.6966824644549763, "precision": 0.7115987460815048, "recall": 0.8631178707224335, "f1": 0.7800687285223368, "specificity": 0.42138364779874216, "balanced_accuracy": 0.6422507592605878, "false_positive_rate": 0.5786163522012578, "false_negative_rate": 0.13688212927756654, "tp": 227, "tn": 67, "fp": 92, "fn": 36}, "mean_inference_ms": 305.7856294526962}, "train": {"boxes": {"drone_AP50": 0.9590062964149777, "drone_AP50_95": 0.6768643043779152, "drone_precision_at_025": 0.9222042139384117, "drone_recall_at_025": 0.9611486486486487, "drone_f1_at_025": 0.9412737799834574, "tp": 569, "fp": 48, "fn": 23}, "image_presence": {"n": 859, "accuracy": 0.9790454016298021, "precision": 0.9783333333333334, "recall": 0.9915540540540541, "f1": 0.9848993288590604, "specificity": 0.951310861423221, "balanced_accuracy": 0.9714324577386375, "false_positive_rate": 0.04868913857677903, "false_negative_rate": 0.008445945945945946, "tp": 587, "tn": 254, "fp": 13, "fn": 5}, "mean_inference_ms": 445.725664103147}}
+{
+  "validation": {
+    "boxes": {
+      "drone_AP50": 0.460850994234457,
+      "drone_AP50_95": 0.19205010918858478,
+      "drone_precision_at_025": 0.6269230769230769,
+      "drone_recall_at_025": 0.5905797101449275,
+      "drone_f1_at_025": 0.6082089552238806,
+      "tp": 163,
+      "fp": 97,
+      "fn": 113
+    },
+    "image_presence": {
+      "n": 422,
+      "accuracy": 0.8341232227488151,
+      "precision": 0.8784313725490196,
+      "recall": 0.8517110266159695,
+      "f1": 0.8648648648648649,
+      "specificity": 0.8050314465408805,
+      "balanced_accuracy": 0.828371236578425,
+      "false_positive_rate": 0.1949685534591195,
+      "false_negative_rate": 0.1482889733840304,
+      "tp": 224,
+      "tn": 128,
+      "fp": 31,
+      "fn": 39
+    },
+    "mean_inference_ms": 305.7856294526962,
+    "timing_note": "Reuses identical detector pass; final warm runtime benchmark includes conflict rejection."
+  },
+  "train": {
+    "boxes": {
+      "drone_AP50": 0.9601946993564351,
+      "drone_AP50_95": 0.6772504754980615,
+      "drone_precision_at_025": 0.9358552631578947,
+      "drone_recall_at_025": 0.9611486486486487,
+      "drone_f1_at_025": 0.9483333333333334,
+      "tp": 569,
+      "fp": 39,
+      "fn": 23
+    },
+    "image_presence": {
+      "n": 859,
+      "accuracy": 0.9871944121071012,
+      "precision": 0.9898819561551433,
+      "recall": 0.9915540540540541,
+      "f1": 0.9907172995780591,
+      "specificity": 0.9775280898876404,
+      "balanced_accuracy": 0.9845410719708472,
+      "false_positive_rate": 0.02247191011235955,
+      "false_negative_rate": 0.008445945945945946,
+      "tp": 587,
+      "tn": 261,
+      "fp": 6,
+      "fn": 5
+    },
+    "mean_inference_ms": 445.725664103147,
+    "timing_note": "Reuses identical detector pass; final warm runtime benchmark includes conflict rejection."
+  }
+}
+{"selected": "rfdetr", "AP50": 0.460850994234457, "FP": 97, "FN": 113, "weights": "models/visual-replay/rfdetr-iou/drone-rfdetr-nano-refined.onnx", "sha256": "04d666f2c65133840a022267d51d2de18c2e3e7e4c626051a36630e73f3df090"}
+Completed selected RF train/validation audit and activation.

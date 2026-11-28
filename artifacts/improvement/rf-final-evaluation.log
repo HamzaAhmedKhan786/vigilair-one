@@ -1,0 +1,10 @@
+rfdetr-final valid 0 / 422
+rfdetr-final valid 50 / 422
+rfdetr-final valid 100 / 422
+rfdetr-final valid 150 / 422
+rfdetr-final valid 200 / 422
+rfdetr-final valid 250 / 422
+rfdetr-final valid 300 / 422
+rfdetr-final valid 350 / 422
+rfdetr-final valid 400 / 422
+{"validation": {"boxes": {"drone_AP50": 0.47672579690176176, "drone_AP50_95": 0.19848669533241928, "drone_precision_at_025": 0.5123456790123457, "drone_recall_at_025": 0.6014492753623188, "drone_f1_at_025": 0.5533333333333333, "tp": 166, "fp": 158, "fn": 110}, "image_presence": {"n": 422, "accuracy": 0.6966824644549763, "precision": 0.7115987460815048, "recall": 0.8631178707224335, "f1": 0.7800687285223368, "specificity": 0.42138364779874216, "balanced_accuracy": 0.6422507592605878, "false_positive_rate": 0.5786163522012578, "false_negative_rate": 0.13688212927756654, "tp": 227, "tn": 67, "fp": 92, "fn": 36}, "mean_inference_ms": 305.7856294526962}}

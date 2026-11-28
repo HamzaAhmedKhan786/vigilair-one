@@ -1,0 +1,2 @@
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\torchvision\ops\misc.py:121: UserWarning: Don't use ConvNormActivation directly, please use Conv2dNormActivation and Conv3dNormActivation instead.
+  warnings.warn(
