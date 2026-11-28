@@ -8,6 +8,7 @@ py -3.11 -m venv .venv
 copy .env.example .env
 cd dashboard
 npm ci
+npm run build
 cd ..
 ```
 
