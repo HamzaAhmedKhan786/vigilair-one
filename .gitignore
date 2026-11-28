@@ -6,16 +6,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
-*.pt
-*.safetensors
-*.onnx
 *.key
 *.pem
 artifacts/
-models/**/*.pt
-models/**/*.pth
-models/**/*.onnx
-models/**/*.safetensors
 EDTH Hackathon 2026/
 EDTH Hackathon 2026.zip
 test-results/
