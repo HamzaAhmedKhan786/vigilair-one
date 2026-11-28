@@ -9,12 +9,14 @@ try {
     if (-not $testTemp.StartsWith($resolvedWorkspace, [System.StringComparison]::OrdinalIgnoreCase)) { throw 'Pytest temporary path escaped workspace' }
     & $python -m pytest backend/tests -q --basetemp $testTemp
     if ($LASTEXITCODE -ne 0) { throw "Backend tests failed" }
+    $nodeCommand = Get-Command node -ErrorAction SilentlyContinue
+    $node = if ($nodeCommand) { $nodeCommand.Source } else { (Get-Content -LiteralPath artifacts/run/node-path.txt -Raw).Trim() }
     Push-Location -LiteralPath frontend
     try {
-    npm test
-    if ($LASTEXITCODE -ne 0) { throw "Frontend tests failed" }
-    npm run build
-    if ($LASTEXITCODE -ne 0) { throw "Frontend build failed" }
+        & $node --test 'src/*.test.mjs'
+        if ($LASTEXITCODE -ne 0) { throw "Frontend tests failed" }
+        & $node node_modules/vite/bin/vite.js build
+        if ($LASTEXITCODE -ne 0) { throw "Frontend build failed" }
     } finally { Pop-Location }
     & "$PSScriptRoot\security_check.ps1"
     Write-Host "VIGILAIR verification: PASS"

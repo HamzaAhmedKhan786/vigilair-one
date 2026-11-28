@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-Backend on Windows (from the repository root):
+Backend on Windows, in a second terminal at the project root:
 
 ```powershell
 Copy-Item .env.example .env
@@ -55,6 +55,18 @@ Use `python -m backend.replay.hybrid path/to/paired-windows.json` with data shap
 The local Challenge 05 adapter audits the organizer's train, validation and held-out test manifests and accepts a trusted acoustic `.onnx` model or the starter kit's plain `.pt` state dict. It provides CLI batch submissions and bounded PNG inference endpoints. RF-DETR Nano is available as an optional **full ONNX** still-frame adapter with an explicit class map; the existing YOLO `.pt` replay remains available. See [Challenge 05 integration](docs/CHALLENGE05_INTEGRATION.md) for setup, model transfer, commands and input contracts. No trained Challenge 05 weights are included in the repository.
 
 Open **Video replay** in the console and select the original video and the version 1 replay JSON. Files are opened locally in the browser. The video must match the digest and metadata in the bundle. Boxes can include `track_id`, `camera_id`, and `observation_timestamp` to link to an existing observation in the selected site. Select a linked frame as evidence to include its reference in the incident JSON export. Raw video and the browser's evidence selection are not stored by the API.
+
+### Analyze a recorded MP4 and WAV
+
+Open **Video replay**, select a constant-frame-rate MP4 up to 30 seconds and 1080p, select its synchronized 16-bit PCM WAV if available, and click **Analyze recording**. The separate WAV supplies the audio input. Use the same start time for both files. The analysis works through a local FastAPI request and plays back the completed results alongside the video.
+
+An LIF score becomes available at the end of each audio window. Audio and video motion can both request a visual check. **Analysis timeline** shows the current audio decision, what requested the check, and whether the detector checked that frame. The playback view shows visual boxes and the selected tracker's IDs. Tracks are scoped to the recording and the continuous check interval. Their boxes use image pixels.
+
+The default visual pipeline is **RF-DETR Nano + IoU**. Choose **SNN only** under **Activation** to check video after an audio trigger. **SNN + motion fallback** also allows video motion to request a check. The first SNN result arrives after five seconds of audio. A five-second clip ends when that first score becomes available, so use a longer recording to see subsequent audio-triggered visual checks.
+
+The backend reads `audio_detector/out/drone_lif.pt` by default. For the visual models, follow the setup in [YOLO + ByteTrack](models/visual-replay/yolo-bytetrack/README.md) and [RF-DETR Nano + IoU](models/visual-replay/rfdetr-iou/README.md). Restart the backend after changing `.env`. The timeline marks visual checks unavailable until a compatible checkpoint is configured. The file-only replay saves no observations to the incident store.
+
+Select **Compare both** in **Video replay** to run the two pipelines on the same frames using the same audio and motion cues. Use **Overlay** to switch which pipeline's boxes and IDs are displayed at the current playback time. Mean check time includes preprocessing, model execution and tracking after the first check. To measure detection accuracy, attach a matching version 1 **manual** replay JSON with drone boxes and reviewed negative frames with empty `boxes` lists. The table reports precision, recall and F1 at box IoU 0.5 on those annotated frames. Gated skips count as misses when a reference drone box is present. Track ID counts describe the output and have no ground-truth identity comparison. Use held-out clips to compare the two pipelines.
 
 Operator decisions are stored in local SQLite at `DECISION_DB_PATH`. Reloading the same synthetic incident retrieves its history after restart. Track observations are still stored in memory.
 
@@ -95,7 +107,7 @@ The API caches each site for 15 minutes and clearly labels stale data during pro
 
 ```text
 vigilair-one/
-├── frontend/            React operator console (Vite)
+├── frontend/            React operator console (Vite): Overview, live detection, video replay, model evaluation
 │   ├── src/             components, styles, theme, unit tests (*.test.mjs)
 │   ├── public/          static assets and the synthetic demo frame
 │   ├── tests/           Playwright browser tests
@@ -103,18 +115,21 @@ vigilair-one/
 ├── backend/             FastAPI service (Python); run from the repository root
 │   ├── main.py          HTTP API entry point (uvicorn backend.main:app)
 │   ├── core/            settings, typed schemas, security helpers
-│   ├── sensors/         audio features, video, detector, hardware adapters, weather, sensor fusion
+│   ├── sensors/         audio features, video, detector, hardware adapters, weather, sensor fusion, camera gate, small-object refinement
 │   ├── tracking/        track store, Kalman filter, association, geometry, geospatial, calibration, multi-site
 │   ├── decision/        risk engine, optional XGBoost risk, decision packet and store, resource allocation, operator brief
-│   ├── replay/          scenario loader and hybrid YOLO + SNN replay
-│   ├── model_integration/  Challenge 05 acoustic and RF-DETR adapters
+│   ├── replay/          scenario loader, hybrid YOLO + SNN replay, recorded MP4/WAV replay and tracked-video export
+│   ├── model_integration/  Challenge 05 acoustic and RF-DETR adapters, model lab API
 │   ├── research/        Research Lab API, media store, hex grid, package registry
 │   ├── tests/           pytest suite
 │   └── requirements.txt
+├── audio_detector/      SNN audio detectors (LIF, trigger SNN, model suite)
 ├── models/              model registry and packages (weights through Git LFS)
 ├── data/                site, camera, calibration and scenario configuration
 │   └── samples/         synthetic multimodal fixtures (video, detections, tracks, radar, thermal, Remote ID, acoustic, weather, health, incidents)
-├── scripts/             run, verify, security check, training and evaluation tools
+├── media/               local demo recordings (git-ignored except README)
+├── scripts/             run, verify, security check, training, evaluation and audit tools
+├── live_demo.py         one-command local demo launcher (see START_HERE.md)
 └── docs/                design, algorithms, data contract, hardware, datasets, Challenge 05 brief, screenshots
 ```
 
@@ -126,9 +141,9 @@ Key documents: [system design](docs/SYSTEM_DESIGN.md), [data contract](docs/DATA
 
 [View the 1920 × 1080 screenshot](docs/screenshots/console-1920.png)
 
-The live-demo camera panel uses the project-owned synthetic frame at `public/demo/night-camera-synthetic.png` and overlays the drone and bird detections in the browser.
+The live-demo camera panel uses the project-owned synthetic frame at `frontend/public/demo/night-camera-synthetic.png` and overlays the drone and bird detections in the browser.
 
-![Synthetic night camera source frame](public/demo/night-camera-synthetic.png)
+![Synthetic night camera source frame](frontend/public/demo/night-camera-synthetic.png)
 
 
 ## Control boundary

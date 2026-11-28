@@ -18,3 +18,11 @@ data/*.db
 *.mp4
 *.avi
 *.mov
+
+.npm-tool/
+media/*
+!media/README.md
+audio_detector/out/*
+!audio_detector/out/README.md
+
+.pytest_cache/

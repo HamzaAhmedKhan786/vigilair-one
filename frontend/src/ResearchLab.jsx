@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Activity, AudioLines, Camera, FileAudio, FileImage, FileVideo, Pause, Play, RefreshCw, Upload } from 'lucide-react'
 import { researchContentUrl } from './api'
+import {SelectedModelCards} from './SelectedModelCards'
 import { HybridEvaluation } from './HybridEvaluation'
 import { ResearchMap } from './ResearchMap'
 import { MiniLine, MelHeatmap } from './ResearchPlots'
@@ -80,8 +81,11 @@ export function ResearchLab({ theme, workspace }) {
         <div className="research-facts"><div><small>TRACK / ZONE</small><strong>{observation?.track_id ?? 'SYNTHETIC'} · {currentZone?.name ?? '—'}</strong></div><div><small>POSITION · SYNTHETIC</small><strong>{observation?.latitude.toFixed(5)}, {observation?.longitude.toFixed(5)} · {observation?.altitude_m} m</strong></div><div><small>SPEED / HEADING</small><strong>{observation?.speed_mps ?? '—'} m/s · {compassName(observation?.prediction?.heading_deg)}</strong></div><div><small>ESTIMATED NEXT / WATCH</small><strong>{observation?.prediction?.next_zone_ids?.join(', ') || 'None'} · {observation?.active_neighbor_ids?.join(', ') || 'None'}</strong></div><div><small>HANDOFF / UNCERTAINTY</small><strong>{observation?.handoff_phase?.replaceAll('_', ' ') ?? 'Monitoring'} · ±{observation?.position_uncertainty_m.toFixed(1)} m</strong></div></div>
       </Section>
       <div className="research-rail">
-        <Section eyebrow="LOCAL PACKAGES · NO EXECUTION" title="Model readiness" aside={<button onClick={refreshModels} aria-label="Refresh model packages"><RefreshCw size={14}/> Refresh</button>}>
+        <Section eyebrow="SELECTED MODELS · MEASURED FILE VALIDATION" title="Model readiness" aside={<span className="badge cyan">3 audio · 3 visual</span>}>
+          <SelectedModelCards/>
+          <details><summary>Audit original package manifests</summary><button onClick={refreshModels} aria-label="Refresh model packages"><RefreshCw size={14}/> Refresh</button>
           <div className="research-models">{state.models?.packages.map(item => <details key={item.id} className="research-model"><summary><span><strong>{item.name}</strong><small>{item.family} · v{item.version}</small></span><span className={`research-status ${item.status}`}>{statusLabel[item.status]}</span></summary><div className="research-model-detail"><p>{item.issues.length ? item.issues.join(' · ') : 'Package metadata and checksums verified. Runtime evaluation pending.'}</p><p><b>Inputs:</b> {Object.values(item.inputs || {}).join('; ')}</p><p><b>Outputs:</b> {Object.values(item.outputs || {}).flat().join(', ')}</p><p><b>Classes:</b> {item.classes?.join(', ') || 'Unspecified'}</p><p><b>Provenance:</b> {item.provenance?.training_source} · {item.provenance?.license}</p></div></details>)}</div>
+          </details>
         </Section>
         <Section eyebrow="SIMULATED INPUTS ONLY" title="Virtual sensors" aside={<span className="badge neutral">{state.sensors.length} registered</span>}>
           <div className="research-sensor-list">{state.sensors.filter(sensor => visibleIds.includes(sensor.site_id)).map(sensor => <div key={sensor.id}><span>{sensor.kind === 'camera' ? <Camera size={14}/> : <AudioLines size={14}/>} <strong>{sensor.name}</strong><small>{sensor.site_id}</small></span><button onClick={() => deleteSensor(sensor.id)} aria-label={`Remove ${sensor.name} at ${sensor.site_id}`}>Remove</button></div>)}</div>

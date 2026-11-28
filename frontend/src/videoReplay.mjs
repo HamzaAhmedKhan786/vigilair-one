@@ -1,20 +1,23 @@
 export function parseReplay(text) {
   const bundle = JSON.parse(text)
-  if (!bundle || bundle.version !== 1 || !['yolo', 'manual'].includes(bundle.source) ||
+  if (!bundle || bundle.version !== 1 || !['yolo', 'yolov8', 'rfdetr', 'manual', 'recorded'].includes(bundle.source) ||
       !/^[a-f0-9]{64}$/.test(bundle.video_sha256 ?? '') ||
       !Number.isFinite(bundle.fps) || bundle.fps <= 0 ||
       ![bundle.width, bundle.height].every(value => Number.isInteger(value) && value > 0) ||
       !Array.isArray(bundle.frames) || !bundle.frames.length) {
-    throw new Error('Expected a version 1 YOLO or manual replay bundle.')
+    throw new Error('Expected a version 1 replay bundle.')
   }
-  if (bundle.source === 'yolo' && !/^[a-f0-9]{64}$/.test(bundle.weights_sha256 ?? '')) {
-    throw new Error('YOLO replay is missing its checkpoint digest.')
+  const predicted = ['yolo','yolov8','rfdetr'].includes(bundle.source)
+  if (predicted && !/^[a-f0-9]{64}$/.test(bundle.weights_sha256 ?? '')) {
+    throw new Error('Model replay is missing its checkpoint digest.')
   }
   let previous = -1
   for (const frame of bundle.frames) {
     if (!Number.isInteger(frame.index) || frame.index <= previous ||
         !Number.isFinite(frame.offset_s) || Math.abs(frame.offset_s - frame.index / bundle.fps) > 1e-6 ||
-        !Array.isArray(frame.boxes)) throw new Error('Replay frame timing is invalid.')
+        !Array.isArray(frame.boxes) || (bundle.source === 'recorded' && frame.boxes.length)) {
+      throw new Error('Replay frame data is invalid.')
+    }
     previous = frame.index
     for (const box of frame.boxes) {
       const [left, top, right, bottom] = box.xyxy ?? []
@@ -22,7 +25,7 @@ export function parseReplay(text) {
           ![left, top, right, bottom].every(Number.isFinite) ||
           !(0 <= left && left < right && right <= bundle.width &&
             0 <= top && top < bottom && bottom <= bundle.height) ||
-          (bundle.source === 'yolo' && !(typeof box.confidence === 'number' && box.confidence >= 0 && box.confidence <= 1))) {
+          (predicted && !(typeof box.confidence === 'number' && box.confidence >= 0 && box.confidence <= 1))) {
         throw new Error('Replay contains an invalid detection box.')
       }
     }

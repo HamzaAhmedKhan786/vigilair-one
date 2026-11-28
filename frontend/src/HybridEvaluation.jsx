@@ -32,7 +32,7 @@ export function HybridEvaluation({ evaluation }) {
     {error && <p className="padded" role="alert">Hybrid replay unavailable. Check the API connection and run again.</p>}
     {result && <>
       <p className="padded hybrid-summary">Synthetic vision labels + simulated events. Vision proposes the class, and the spiking model reports activity within the paired window.</p>
-      <div className="thermal-sample">
+      <div className="evaluation-sample">
         <div><strong>{result.window_count}</strong><small>Fixture windows</small></div>
         <div><strong>{result.activity_accuracy == null ? 'Unavailable' : Math.round(result.activity_accuracy * 100) + '%'}</strong><small>Activity agreement on {result.labeled_windows} labeled fixture windows</small></div>
         <div><strong>{result.snn_compute_ms_per_window.toFixed(4)} ms</strong><small>SNN CPU compute per window</small></div>

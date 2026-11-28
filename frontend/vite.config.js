@@ -1,5 +1,10 @@
 import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
 
+const projectRoot = fileURLToPath(new URL('..', import.meta.url))
 const proxy = { '/api': process.env.VIGILAIR_PROXY_TARGET || 'http://127.0.0.1:8000' }
-// The console imports shared demo fixtures from ../data, outside the frontend root.
-export default defineConfig({ server: { proxy, fs: { allow: ['..'] } }, preview: { proxy } })
+export default defineConfig({
+  envDir: projectRoot,
+  server: { proxy, fs: { allow: [projectRoot] } },
+  preview: { proxy },
+})

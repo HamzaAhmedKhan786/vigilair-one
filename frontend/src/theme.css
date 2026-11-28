@@ -6,7 +6,7 @@ html[data-theme='light'] body,html[data-theme='light'] .app-shell { color:#15242
 .topbar { background:var(--panel)!important; }
 .panel,.research-section { background:var(--panel); border-color:var(--line); }
 .toolbar button,.panel-heading button,.decision-actions button,.queue-actions button,.transport button,.research-lab button,.research-lab select,.research-lab input { background:var(--panel2); border:1px solid var(--line); color:inherit; }
-.site-select,.site-select select,.regional-select,.replay-details,.review-metrics,.thermal-sample>div { background:var(--panel2); color:inherit; }
+.site-select,.site-select select,.regional-select,.replay-details,.review-metrics,.evaluation-sample>div { background:var(--panel2); color:inherit; }
 .site-select option { background:var(--panel); color:inherit; }
 .toolbar .replay-reset,.decision-actions .primary { color:var(--bg); background:var(--olive); border-color:var(--olive); }
 .tabs button.active { background:var(--panel2); }

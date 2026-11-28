@@ -15,7 +15,6 @@
 .swatch.green { background: var(--green); }
 .feed-box.bird { border-color: var(--green); }
 .queue-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 7px; }
-.thermal-panel { margin-top: 12px; }
 .site-weather { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-bottom: 12px; padding: 12px 15px; }
 .weather-clock { display: flex; gap: 8px; align-items: center; align-self: start; }
 .weather-clock time, .weather-fields strong { display: block; font-variant-numeric: tabular-nums; }
@@ -54,12 +53,26 @@
 .video-box.cyan { border-color: var(--cyan); }
 .video-box span { display: block; width: max-content; max-width: 130px; overflow: hidden; text-overflow: ellipsis; background: #07111edb; font-size: 10px; padding: 2px 4px; }
 .video-observations button { display: block; margin-bottom: 6px; }
+.replay-input-note { margin: 0; }
+.replay-timeline { padding: 10px 0; border-top: 1px solid var(--line); }
+.replay-timeline h3 { margin: 0 0 8px; font-size: 13px; }
+.replay-timeline p { display: grid; gap: 3px; margin: 8px 0; }
+.replay-timeline small { color: var(--muted); }
+.replay-cues { display: flex; flex-wrap: wrap; gap: 5px; }
+.video-inputs select, .replay-comparison select { padding: 7px; color: inherit; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; }
+.replay-comparison { margin: 14px; padding: 10px; border: 1px solid var(--line); }
+.replay-comparison-header { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.replay-comparison h3 { margin: 0; font-size: 14px; }
+.replay-comparison-scroll { overflow-x: auto; }
+.replay-comparison table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.replay-comparison th, .replay-comparison td { text-align: left; padding: 7px; border-bottom: 1px solid var(--line); }
+.replay-comparison p, .replay-comparison small { font-size: 11px; color: var(--muted); }
+.replay-comparison small { display: block; margin-top: 4px; font-weight: normal; }
 .review-form { position: sticky; bottom: 10px; z-index: 6; margin-top: 12px; border-color: var(--cyan); }
 @media (max-width: 650px) { .annotated-content { grid-template-columns: 1fr; } }
-.thermal-panel .padded { margin: 0; }
-.thermal-sample { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; padding: 0 15px; }
-.thermal-sample > div { background: #102337; border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
-.thermal-sample small { display: block; color: var(--muted); margin-top: 4px; }
+.evaluation-sample { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; padding: 0 15px; }
+.evaluation-sample > div { background: #102337; border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
+.evaluation-sample small { display: block; color: var(--muted); margin-top: 4px; }
 .feed img { object-fit: contain; }
 .feed-box, .feed-box.bird { background: transparent; color: #fff; font-size: 0; padding: 0; }
 .feed-stamp { padding: 3px 5px; }

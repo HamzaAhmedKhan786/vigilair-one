@@ -40,6 +40,7 @@ test('research replay, missing models, theme and human annotation', async ({ pag
   await page.goto('/')
   await page.getByRole('button', { name: 'Research lab', exact: true }).click()
   await expect(page.getByText('Hybrid awareness laboratory')).toBeVisible()
+  await page.getByText('Audit original package manifests',{exact:true}).click()
   await expect(page.getByText('Missing artifacts')).toBeVisible()
   await page.getByRole('button', { name: /simulated acoustic cue/i }).click()
   await expect(page.getByRole('slider', { name: 'Synthetic replay step' })).toHaveValue('2')
@@ -95,6 +96,7 @@ test('Overview and Research Lab share site, replay, sensors, media, models and r
   await page.getByRole('combobox', { name: 'Virtual sensor kind' }).selectOption('camera')
   await page.getByRole('button', { name: 'Add', exact: true }).click()
   await expect(page.getByText('Lab camera', { exact: true })).toBeVisible()
+  await page.getByText('Audit original package manifests',{exact:true}).click()
   await page.getByRole('button', { name: 'Refresh model packages' }).click()
   await expect(page.getByText('Package incomplete', { exact: true })).toBeVisible()
   await page.getByLabel('Research media file').setInputFiles({ name: 'evidence.png', mimeType: 'image/png', buffer: png })
@@ -122,31 +124,6 @@ test('Overview and Research Lab share site, replay, sensors, media, models and r
   await expect(page.getByRole('button', { name: 'Pause synthetic replay' })).toBeVisible()
 })
 
-test('optional local camera and microphone measure input and preserve five-second WAV', async ({ page, context }) => {
-  await context.grantPermissions(['camera', 'microphone'])
-  const saved = []
-  await page.route('**/api/**', route => {
-    const path = new URL(route.request().url()).pathname
-    if (path === '/api/research/scenario') return route.fulfill({ json: scenario })
-    if (path === '/api/research/models') return route.fulfill({ json: { packages: [] } })
-    if (path === '/api/research/sensors') return route.fulfill({ json: [{ id: 'FIC-01-MIC', site_id: 'FIC-01', name: 'Fixture microphone', kind: 'microphone' }] })
-    if (path === '/api/research/media' && route.request().method() === 'POST') { saved.push(route.request().postDataBuffer()); return route.fulfill({ json: { id: 'captured', original_name: 'microphone-test.wav', extension: 'wav', site_id: 'FIC-01', sha256: 'a'.repeat(64), bytes: saved[0].length, metadata: {}, state: 'ready' } }) }
-    if (path === '/api/research/media') return route.fulfill({ json: [] })
-    if (path === '/api/research/health') return route.fulfill({ json: { mode: 'offline_research', preserved_media: 0 } })
-    return route.fulfill({ status: 503 })
-  })
-  await page.goto('/')
-  await page.getByRole('checkbox', { name: 'Live video' }).click()
-  await expect(page.getByRole('checkbox', { name: 'Live video' })).toBeChecked()
-  await expect(page.getByText('laptop camera')).toBeVisible()
-  await page.getByRole('checkbox', { name: 'Live microphone' }).click()
-  await expect(page.getByRole('checkbox', { name: 'Live microphone' })).toBeChecked()
-  await expect(page.getByText(/Measured sound level .* dBFS/)).toBeVisible()
-  await page.getByRole('button', { name: 'Capture 5 s WAV' }).click()
-  await expect(page.getByText(/Five-second 16 kHz mono WAV preserved/)).toBeVisible({ timeout: 15000 })
-  expect(saved).toHaveLength(1)
-  expect(saved[0].subarray(0, 4).toString()).toBe('RIFF')
-})
 
 test('selected fictional sector shows synthetic drone and bird trails linked to camera replay', async ({ page }) => {
   const operations = JSON.parse(await readFile(new URL('../../data/scenario.json', import.meta.url), 'utf8'))

@@ -1,0 +1,15 @@
+import {test,expect} from '@playwright/test'
+test('only three eligible listeners and three visual families are displayed',async({page})=>{
+  const audio=Array.from({length:13},(_,i)=>({id:['lif250','eff500','trigger250'][i]??`archived-${i}`,name:`Listener ${i}`,window_s:i===1?.5:.25,threshold:.9,available:true,splits:{validation:{accuracy:.8},train:{accuracy:.9}}}))
+  const visual=['rfdetr','yolo','yolov8'].map(pipeline=>({pipeline,name:pipeline,epochs:1,splits:{}}))
+  await page.route('**/api/model-lab/comparison',r=>r.fulfill({json:{audio,visual,dashboard_selection:{audio:['lif250','eff500','trigger250'],visual:['rfdetr','yolo','yolov8']}}}))
+  await page.goto('/');await page.getByRole('button',{name:'Model evaluation',exact:true}).click()
+  await expect(page.locator('.model-comparison table').nth(0).locator('tbody tr')).toHaveCount(3)
+  await expect(page.locator('.model-comparison table').nth(1).locator('tbody tr')).toHaveCount(3)
+  await expect(page.getByText('Listener 3',{exact:true})).toHaveCount(0)
+  await page.getByRole('button',{name:'Overview',exact:true}).click()
+  await expect(page.getByLabel('Listening model',{exact:true}).locator('option')).toHaveCount(3)
+  await page.getByRole('button',{name:'Video replay',exact:true}).click()
+  await expect(page.getByLabel('Replay listening model').locator('option')).toHaveCount(3)
+  await expect(page.getByLabel('Replay listening model')).toHaveValue('lif250')
+})
