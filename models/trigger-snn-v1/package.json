@@ -1,0 +1,36 @@
+{
+  "id": "trigger-snn-v1",
+  "name": "Acoustic trigger SNN v1 (LIF, drone yes/no, 3-seed ensemble)",
+  "version": "1.0.0",
+  "family": "lif_snn_trigger",
+  "artifacts": [
+    {"role": "snn_seed0", "path": "trigger-snn-v1/snn_seed0.pt", "format": "pt", "sha256": "567a7416f6dedb6ff3c3e34fb86ce6f33edecd12252ea13110cc832905b4f6ba"},
+    {"role": "snn_seed1", "path": "trigger-snn-v1/snn_seed1.pt", "format": "pt", "sha256": "4c54355acfb16aca071cce2dcb389f11d7b224c36070fea010136fe89323b415"},
+    {"role": "snn_seed2", "path": "trigger-snn-v1/snn_seed2.pt", "format": "pt", "sha256": "01629c57741336462f4d44f7af4f2f726994dbe5d2d754e445b92591a7a9c53d"}
+  ],
+  "preprocessing": {
+    "input_media": "wav",
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "window_seconds": 5,
+    "features": "torchaudio MelSpectrogram(n_fft=1024, win_length=640, hop_length=320, n_mels=64, f_min=50, f_max=8000, power=2), log(x + 1e-8), minus per-clip scalar mean, divided by 4",
+    "time_steps": 251,
+    "step_ms": 20
+  },
+  "classes": ["no_drone", "drone"],
+  "inputs": {"snn": "waveform [B, 80000] float32 in [-1, 1], 16 kHz mono, 5 s (shorter clips zero-padded)"},
+  "outputs": {"snn": "drone logit [B] per model (readout membrane averaged per 1 s window, max over 5 windows); ensemble = mean of sigmoid over the 3 seeds; wake if probability >= validation_threshold"},
+  "runtime": {"entrypoint": "models/trigger-snn-v1/snn_trigger.py", "requirements": "models/trigger-snn-v1/requirements.txt", "parameters_per_model": 16899},
+  "provenance": {
+    "training_source": "audio-models (Finn), tag v1-challenge-only, run snn_wav_enc_v1/c00 seeds 0-2: snntorch LIF, surrogate gradient, WAV augmentation (background, gain, AGC, low-pass, codec, SpecAugment)",
+    "dataset_version": "EDTH Berlin 2026 Challenge 05 release: train 276 / valid 56 (official split, no external data)",
+    "license": "Challenge 05 organizer data, license not stated, hackathon use only",
+    "validation_threshold": 0.5154,
+    "threshold_rule": "lowest threshold region with recall 1.0 (13/13 drones) on valid, then best F1, placed mid-gap"
+  },
+  "validation": {
+    "split": "valid (56 clips, 13 drones)",
+    "recall": 1.0, "precision": 0.54, "f1": 0.70, "false_alarms": "11 / 43", "duty_cycle": 0.43,
+    "note": "Threshold and epochs were selected on valid, so these values are optimistic. Not an independent test result."
+  }
+}

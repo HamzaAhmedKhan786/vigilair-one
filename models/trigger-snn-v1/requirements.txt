@@ -1,0 +1,6 @@
+# Acoustic trigger SNN v1 (CPU is enough; ~17k parameters per model)
+torch>=2.5,<3
+torchaudio>=2.5,<3
+snntorch>=1.0,<2
+soundfile>=0.12
+numpy>=1.26
