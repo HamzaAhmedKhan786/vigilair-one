@@ -1,0 +1,66 @@
+{
+  "candidate": "rfdetr-final",
+  "weights": "artifacts\\improvement\\rfdetr-final-onnx\\rfdetr-nano.onnx",
+  "sha256": "04d666f2c65133840a022267d51d2de18c2e3e7e4c626051a36630e73f3df090",
+  "resolution": 384,
+  "refinement": "none",
+  "postprocess": "none",
+  "splits": {
+    "validation": {
+      "boxes": {
+        "drone_AP50": 0.47672579690176176,
+        "drone_AP50_95": 0.19848669533241928,
+        "drone_precision_at_025": 0.5123456790123457,
+        "drone_recall_at_025": 0.6014492753623188,
+        "drone_f1_at_025": 0.5533333333333333,
+        "tp": 166,
+        "fp": 158,
+        "fn": 110
+      },
+      "image_presence": {
+        "n": 422,
+        "accuracy": 0.6966824644549763,
+        "precision": 0.7115987460815048,
+        "recall": 0.8631178707224335,
+        "f1": 0.7800687285223368,
+        "specificity": 0.42138364779874216,
+        "balanced_accuracy": 0.6422507592605878,
+        "false_positive_rate": 0.5786163522012578,
+        "false_negative_rate": 0.13688212927756654,
+        "tp": 227,
+        "tn": 67,
+        "fp": 92,
+        "fn": 36
+      },
+      "mean_inference_ms": 305.7856294526962
+    },
+    "train": {
+      "boxes": {
+        "drone_AP50": 0.9590062964149777,
+        "drone_AP50_95": 0.6768643043779152,
+        "drone_precision_at_025": 0.9222042139384117,
+        "drone_recall_at_025": 0.9611486486486487,
+        "drone_f1_at_025": 0.9412737799834574,
+        "tp": 569,
+        "fp": 48,
+        "fn": 23
+      },
+      "image_presence": {
+        "n": 859,
+        "accuracy": 0.9790454016298021,
+        "precision": 0.9783333333333334,
+        "recall": 0.9915540540540541,
+        "f1": 0.9848993288590604,
+        "specificity": 0.951310861423221,
+        "balanced_accuracy": 0.9714324577386375,
+        "false_positive_rate": 0.04868913857677903,
+        "false_negative_rate": 0.008445945945945946,
+        "tp": 587,
+        "tn": 254,
+        "fp": 13,
+        "fn": 5
+      },
+      "mean_inference_ms": 445.725664103147
+    }
+  }
+}

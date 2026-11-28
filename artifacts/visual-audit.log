@@ -1,0 +1,49 @@
+Evaluating visual model yolov8
+yolov8 train 0 / 859
+yolov8 train 100 / 859
+yolov8 train 200 / 859
+yolov8 train 300 / 859
+yolov8 train 400 / 859
+yolov8 train 500 / 859
+yolov8 train 600 / 859
+yolov8 train 700 / 859
+yolov8 train 800 / 859
+yolov8 valid 0 / 422
+yolov8 valid 100 / 422
+yolov8 valid 200 / 422
+yolov8 valid 300 / 422
+yolov8 valid 400 / 422
+Completed yolov8 {"image_presence": {"n": 422, "accuracy": 0.43838862559241704, "precision": 0.5677083333333334, "recall": 0.4144486692015209, "f1": 0.47912087912087914, "specificity": 0.4779874213836478, "balanced_accuracy": 0.44621804529258435, "false_positive_rate": 0.5220125786163522, "false_negative_rate": 0.5855513307984791, "tp": 109, "tn": 76, "fp": 83, "fn": 154}, "boxes": {"drone_AP50": 0.1512339518290881, "drone_AP50_95": 0.04339663575366477, "drone_precision_at_025": 0.38308457711442784, "drone_recall_at_025": 0.27898550724637683, "drone_f1_at_025": 0.3228511530398323, "tp": 77, "fp": 124, "fn": 199}, "images": 422, "drone_boxes": 276}
+Evaluating visual model yolo
+yolo train 0 / 859
+yolo train 100 / 859
+yolo train 200 / 859
+yolo train 300 / 859
+yolo train 400 / 859
+yolo train 500 / 859
+yolo train 600 / 859
+yolo train 700 / 859
+yolo train 800 / 859
+yolo valid 0 / 422
+yolo valid 100 / 422
+yolo valid 200 / 422
+yolo valid 300 / 422
+yolo valid 400 / 422
+Completed yolo {"image_presence": {"n": 422, "accuracy": 0.4004739336492891, "precision": 0.6785714285714286, "recall": 0.07224334600760456, "f1": 0.13058419243986255, "specificity": 0.9433962264150944, "balanced_accuracy": 0.5078197862113495, "false_positive_rate": 0.05660377358490566, "false_negative_rate": 0.9277566539923955, "tp": 19, "tn": 150, "fp": 9, "fn": 244}, "boxes": {"drone_AP50": 0.17814667489891187, "drone_AP50_95": 0.0837140683444756, "drone_precision_at_025": 0.6785714285714286, "drone_recall_at_025": 0.06884057971014493, "drone_f1_at_025": 0.125, "tp": 19, "fp": 9, "fn": 257}, "images": 422, "drone_boxes": 276}
+Evaluating visual model rfdetr
+rfdetr train 0 / 859
+rfdetr train 100 / 859
+rfdetr train 200 / 859
+rfdetr train 300 / 859
+rfdetr train 400 / 859
+rfdetr train 500 / 859
+rfdetr train 600 / 859
+rfdetr train 700 / 859
+rfdetr train 800 / 859
+rfdetr valid 0 / 422
+rfdetr valid 100 / 422
+rfdetr valid 200 / 422
+rfdetr valid 300 / 422
+rfdetr valid 400 / 422
+Completed rfdetr {"image_presence": {"n": 422, "accuracy": 0.6777251184834123, "precision": 0.6918429003021148, "recall": 0.870722433460076, "f1": 0.7710437710437711, "specificity": 0.3584905660377358, "balanced_accuracy": 0.6146064997489059, "false_positive_rate": 0.6415094339622641, "false_negative_rate": 0.12927756653992395, "tp": 229, "tn": 57, "fp": 102, "fn": 34}, "boxes": {"drone_AP50": 0.40926940749824087, "drone_AP50_95": 0.1803414447718126, "drone_precision_at_025": 0.423728813559322, "drone_recall_at_025": 0.5434782608695652, "drone_f1_at_025": 0.47619047619047616, "tp": 150, "fp": 204, "fn": 126}, "images": 422, "drone_boxes": 276}
+Completed all visual model audits

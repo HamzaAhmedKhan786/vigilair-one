@@ -1,0 +1,50 @@
+Trigger short epoch 1 tuning loss 1.0538
+Trigger short epoch 6 tuning loss 1.1028
+Trigger short epoch 11 tuning loss 1.2699
+Trigger short epoch 16 tuning loss 1.1995
+Trigger short epoch 21 tuning loss 1.3224
+Trigger short epoch 26 tuning loss 1.3323
+Trigger short epoch 31 tuning loss 1.6683
+Trigger short epoch 36 tuning loss 1.5963
+Trigger short epoch 41 tuning loss 1.5787
+Trigger short epoch 46 tuning loss 1.9264
+Trigger short epoch 51 tuning loss 1.89
+Trigger short epoch 56 tuning loss 2.0548
+{
+  "id": "trigger250",
+  "name": "Trigger SNN \u00b7 250 ms (local training)",
+  "window_s": 0.25,
+  "threshold": 0.8800000000000003,
+  "fit_clips": 221,
+  "tuning_clips": 55,
+  "validation_clips": 56,
+  "best_epoch": 1,
+  "max_epochs": 60,
+  "training": "Randomly initialized classifier/LIF weights; fixed analytic frontend from linked architecture; 600 synthetic negative windows; no linked trained classifier weights used.",
+  "protocol": "Weak clip labels on 250 ms crops; sustained 2-of-3/EMA wake across each five-second clip; threshold chosen on tuning clips to minimize false wakes first.",
+  "tuning": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 15,
+    "tn": 38,
+    "precision": 1.0,
+    "recall": 0.11764705882352941,
+    "f1": 0.21052631578947367,
+    "accuracy": 0.7272727272727273,
+    "false_positive_clip_rate": 0.0
+  },
+  "validation": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 8,
+    "tn": 42,
+    "precision": 0.8333333333333334,
+    "recall": 0.38461538461538464,
+    "f1": 0.5263157894736842,
+    "accuracy": 0.8392857142857143,
+    "false_positive_clip_rate": 0.023255813953488372
+  },
+  "mean_inference_ms": 6.454660004237667,
+  "checkpoint_sha256": "06284016e6d7006c1f44dc9b2cb06b4a9d053f66961f44aa399c523c0ece9036",
+  "seconds": 58.069587800011504
+}

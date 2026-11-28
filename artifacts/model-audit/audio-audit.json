@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "lif250",
+    "name": "LIF SNN \u00b7 250 ms",
+    "window_s": 0.25,
+    "threshold": 0.9300000000000004,
+    "mean_window_ms": 2.4743366753682494,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.8416289592760181,
+        "precision": 1.0,
+        "recall": 0.4852941176470588,
+        "f1": 0.6534653465346535,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.7426470588235294,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.5147058823529411,
+        "npv": 0.8138297872340425,
+        "roc_auc": 0.9142637447135717,
+        "average_precision": 0.8769739689838478,
+        "tp": 33,
+        "tn": 153,
+        "fp": 0,
+        "fn": 35,
+        "accuracy_ci95": {
+          "low": 0.7877156924109765,
+          "high": 0.8838686354616654,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.37050845472560945,
+          "high": 0.6016524669367456,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.8957300024575532,
+          "high": 1.0,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8181818181818182,
+        "precision": 1.0,
+        "recall": 0.4117647058823529,
+        "f1": 0.5833333333333334,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.7058823529411764,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.5882352941176471,
+        "npv": 0.7916666666666666,
+        "roc_auc": 0.8575851393188855,
+        "average_precision": 0.8101870118676843,
+        "tp": 7,
+        "tn": 38,
+        "fp": 0,
+        "fn": 10,
+        "accuracy_ci95": {
+          "low": 0.6966954036336275,
+          "high": 0.8981232956555016,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.2161105679021522,
+          "high": 0.6399455735699966,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.6456695649333253,
+          "high": 1.0,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.8214285714285714,
+        "precision": 0.6153846153846154,
+        "recall": 0.6153846153846154,
+        "f1": 0.6153846153846154,
+        "specificity": 0.8837209302325582,
+        "balanced_accuracy": 0.7495527728085868,
+        "false_positive_rate": 0.11627906976744184,
+        "false_negative_rate": 0.3846153846153846,
+        "npv": 0.8837209302325582,
+        "roc_auc": 0.855098389982111,
+        "average_precision": 0.7196513984181261,
+        "tp": 8,
+        "tn": 38,
+        "fp": 5,
+        "fn": 5,
+        "accuracy_ci95": {
+          "low": 0.7015881796334931,
+          "high": 0.9000014324758754,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.35522891512666305,
+          "high": 0.8229029220223705,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.35522891512666305,
+          "high": 0.8229029220223705,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 60,
+      "selected_epoch": 47,
+      "fit_clips": 221,
+      "synthetic_negative_windows": 600,
+      "method": "Clip labels are weak labels for short crops. Validation reports whether a 5-second clip produces a sustained wake from 250 ms windows with 100 ms hops. Threshold minimizes tuning false-positive clips first. No live room audio was available during training."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 0.02306842803955078,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\drone_lif_250ms.pt": "64e3797594fc7144b6955d10aa8e62691ce4fb771fc9a4e313faefacaedd28d5"
+    },
+    "class_accuracy": null,
+    "n": 56,
+    "accuracy": 0.8214285714285714,
+    "precision": 0.6153846153846154,
+    "recall": 0.6153846153846154,
+    "f1": 0.6153846153846154,
+    "specificity": 0.8837209302325582,
+    "balanced_accuracy": 0.7495527728085868,
+    "false_positive_rate": 0.11627906976744184,
+    "false_negative_rate": 0.3846153846153846,
+    "npv": 0.8837209302325582,
+    "roc_auc": 0.855098389982111,
+    "average_precision": 0.7196513984181261,
+    "tp": 8,
+    "tn": 38,
+    "fp": 5,
+    "fn": 5,
+    "external_background_check": {
+      "id": "lif250",
+      "threshold": 0.9300000000000004,
+      "false_wakes": 5,
+      "negative_clips": 64,
+      "false_positive_rate": 0.078125,
+      "by_class": {
+        "breathing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "clock_tick": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "coughing": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "keyboard_typing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "laughing": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "snoring": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "vacuum_cleaner": {
+          "n": 8,
+          "false_wakes": 1
+        },
+        "washing_machine": {
+          "n": 8,
+          "false_wakes": 2
+        }
+      },
+      "seconds": 3.386141399969347
+    }
+  },
+  {
+    "id": "trigger250",
+    "name": "Trigger SNN \u00b7 250 ms (local training)",
+    "window_s": 0.25,
+    "threshold": 0.8800000000000003,
+    "mean_window_ms": 12.31449333524021,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.7104072398190046,
+        "precision": 0.6428571428571429,
+        "recall": 0.1323529411764706,
+        "f1": 0.21951219512195122,
+        "specificity": 0.9673202614379085,
+        "balanced_accuracy": 0.5498366013071896,
+        "false_positive_rate": 0.0326797385620915,
+        "false_negative_rate": 0.8676470588235294,
+        "npv": 0.714975845410628,
+        "roc_auc": 0.7740292195309496,
+        "average_precision": 0.5899308691056422,
+        "tp": 9,
+        "tn": 148,
+        "fp": 5,
+        "fn": 59,
+        "accuracy_ci95": {
+          "low": 0.647416784369393,
+          "high": 0.7662080003468699,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.07122244410229929,
+          "high": 0.2328005974565741,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.38764423103908024,
+          "high": 0.8365526824644551,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.7272727272727273,
+        "precision": 1.0,
+        "recall": 0.11764705882352941,
+        "f1": 0.21052631578947367,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.5588235294117647,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.8823529411764706,
+        "npv": 0.7169811320754716,
+        "roc_auc": 0.7879256965944272,
+        "average_precision": 0.6845482204515168,
+        "tp": 2,
+        "tn": 38,
+        "fp": 0,
+        "fn": 15,
+        "accuracy_ci95": {
+          "low": 0.5976780188832956,
+          "high": 0.8271924806089394,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.032879773763793696,
+          "high": 0.34336350594885134,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.34238022750666547,
+          "high": 1.0,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.8392857142857143,
+        "precision": 0.8333333333333334,
+        "recall": 0.38461538461538464,
+        "f1": 0.5263157894736842,
+        "specificity": 0.9767441860465116,
+        "balanced_accuracy": 0.6806797853309481,
+        "false_positive_rate": 0.023255813953488413,
+        "false_negative_rate": 0.6153846153846154,
+        "npv": 0.84,
+        "roc_auc": 0.8497316636851521,
+        "average_precision": 0.7037507436387014,
+        "tp": 5,
+        "tn": 42,
+        "fp": 1,
+        "fn": 8,
+        "accuracy_ci95": {
+          "low": 0.7219379333025084,
+          "high": 0.9130733239240472,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.17709707797762958,
+          "high": 0.644771084873337,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.43649717781353975,
+          "high": 0.9699466302516921,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 60,
+      "selected_epoch": 1,
+      "fit_clips": 221,
+      "synthetic_negative_windows": 600,
+      "method": "Weak clip labels on 250 ms crops; sustained 2-of-3/EMA wake across each five-second clip; threshold chosen on tuning clips to minimize false wakes first."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 0.1973733901977539,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\trigger_250ms.pt": "06284016e6d7006c1f44dc9b2cb06b4a9d053f66961f44aa399c523c0ece9036"
+    },
+    "class_accuracy": null,
+    "n": 56,
+    "accuracy": 0.8392857142857143,
+    "precision": 0.8333333333333334,
+    "recall": 0.38461538461538464,
+    "f1": 0.5263157894736842,
+    "specificity": 0.9767441860465116,
+    "balanced_accuracy": 0.6806797853309481,
+    "false_positive_rate": 0.023255813953488413,
+    "false_negative_rate": 0.6153846153846154,
+    "npv": 0.84,
+    "roc_auc": 0.8497316636851521,
+    "average_precision": 0.7037507436387014,
+    "tp": 5,
+    "tn": 42,
+    "fp": 1,
+    "fn": 8,
+    "external_background_check": {
+      "id": "trigger250",
+      "threshold": 0.8800000000000003,
+      "false_wakes": 0,
+      "negative_clips": 64,
+      "false_positive_rate": 0.0,
+      "by_class": {
+        "breathing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "clock_tick": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "coughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "keyboard_typing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "laughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "snoring": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "vacuum_cleaner": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "washing_machine": {
+          "n": 8,
+          "false_wakes": 0
+        }
+      },
+      "seconds": 6.075554699986242
+    }
+  },
+  {
+    "id": "lif",
+    "name": "LIF SNN \u00b7 5 s",
+    "window_s": 5,
+    "threshold": 0.65,
+    "mean_window_ms": 4.540541660389863,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.9004524886877828,
+        "precision": 0.9107142857142857,
+        "recall": 0.75,
+        "f1": 0.8225806451612904,
+        "specificity": 0.9673202614379085,
+        "balanced_accuracy": 0.8586601307189543,
+        "false_positive_rate": 0.0326797385620915,
+        "false_negative_rate": 0.25,
+        "npv": 0.896969696969697,
+        "roc_auc": 0.9609765474817378,
+        "average_precision": 0.9304760357096111,
+        "tp": 51,
+        "tn": 148,
+        "fp": 5,
+        "fn": 17,
+        "accuracy_ci95": {
+          "low": 0.8538829948525342,
+          "high": 0.93333836960745,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.6356144714454895,
+          "high": 0.8376498602944765,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.807439986144892,
+          "high": 0.9612578515504122,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8181818181818182,
+        "precision": 0.7692307692307693,
+        "recall": 0.5882352941176471,
+        "f1": 0.6666666666666666,
+        "specificity": 0.9210526315789473,
+        "balanced_accuracy": 0.7546439628482973,
+        "false_positive_rate": 0.07894736842105265,
+        "false_negative_rate": 0.4117647058823529,
+        "npv": 0.8333333333333334,
+        "roc_auc": 0.7863777089783281,
+        "average_precision": 0.6722694516812163,
+        "tp": 10,
+        "tn": 35,
+        "fp": 3,
+        "fn": 7,
+        "accuracy_ci95": {
+          "low": 0.6966954036336275,
+          "high": 0.8981232956555016,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.3600544264300034,
+          "high": 0.7838894320978478,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.4974362405327324,
+          "high": 0.9182047128150121,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.8392857142857143,
+        "precision": 0.6111111111111112,
+        "recall": 0.8461538461538461,
+        "f1": 0.7096774193548387,
+        "specificity": 0.8372093023255814,
+        "balanced_accuracy": 0.8416815742397138,
+        "false_positive_rate": 0.16279069767441856,
+        "false_negative_rate": 0.15384615384615385,
+        "npv": 0.9473684210526315,
+        "roc_auc": 0.8586762075134168,
+        "average_precision": 0.767895611714293,
+        "tp": 11,
+        "tn": 36,
+        "fp": 7,
+        "fn": 2,
+        "accuracy_ci95": {
+          "low": 0.7219379333025084,
+          "high": 0.9130733239240472,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5776536898051827,
+          "high": 0.9567418216419175,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.3861904160223847,
+          "high": 0.79694753427836,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 30,
+      "fit_clips": 221,
+      "method": "Existing trained checkpoint; tuning-based model and threshold selection."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 0.022927284240722656,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\drone_lif.pt": "e8bafcda0f1a05538482cbf5878487bda9f4f8bbd36f95d1b6f1b79c311e1c88"
+    },
+    "class_accuracy": null,
+    "n": 56,
+    "accuracy": 0.8392857142857143,
+    "precision": 0.6111111111111112,
+    "recall": 0.8461538461538461,
+    "f1": 0.7096774193548387,
+    "specificity": 0.8372093023255814,
+    "balanced_accuracy": 0.8416815742397138,
+    "false_positive_rate": 0.16279069767441856,
+    "false_negative_rate": 0.15384615384615385,
+    "npv": 0.9473684210526315,
+    "roc_auc": 0.8586762075134168,
+    "average_precision": 0.767895611714293,
+    "tp": 11,
+    "tn": 36,
+    "fp": 7,
+    "fn": 2
+  },
+  {
+    "id": "trigger-v1",
+    "name": "Linked Trigger SNN v1 \u00b7 5 s",
+    "window_s": 5,
+    "threshold": 0.6331,
+    "mean_window_ms": 536.0293181835335,
+    "splits": {
+      "train": {
+        "n": 276,
+        "accuracy": 0.7463768115942029,
+        "precision": 0.5688073394495413,
+        "recall": 0.7294117647058823,
+        "f1": 0.6391752577319587,
+        "specificity": 0.7539267015706806,
+        "balanced_accuracy": 0.7416692331382815,
+        "false_positive_rate": 0.24607329842931935,
+        "false_negative_rate": 0.2705882352941177,
+        "npv": 0.8622754491017964,
+        "roc_auc": 0.8155220203264552,
+        "average_precision": 0.7067518067397278,
+        "tp": 62,
+        "tn": 144,
+        "fp": 47,
+        "fn": 23,
+        "accuracy_ci95": {
+          "low": 0.6919066762626,
+          "high": 0.7940827856746351,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.6265804034631323,
+          "high": 0.8124038333751274,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.4750589400331808,
+          "high": 0.6578709259643437,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": null,
+      "validation": {
+        "n": 56,
+        "accuracy": 0.7857142857142857,
+        "precision": 0.52,
+        "recall": 1.0,
+        "f1": 0.6842105263157895,
+        "specificity": 0.7209302325581395,
+        "balanced_accuracy": 0.8604651162790697,
+        "false_positive_rate": 0.2790697674418605,
+        "false_negative_rate": 0.0,
+        "npv": 1.0,
+        "roc_auc": 0.9033989266547406,
+        "average_precision": 0.7147321306144835,
+        "tp": 13,
+        "tn": 31,
+        "fp": 12,
+        "fn": 0,
+        "accuracy_ci95": {
+          "low": 0.6618053643659525,
+          "high": 0.8729409575090417,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.7719046276458112,
+          "high": 1.0,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.33498516950357227,
+          "high": 0.6996871404588662,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": null,
+      "fit_clips": 276,
+      "method": "User-linked original checkpoint; source trained on all 276 official train clips."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 0.19701862335205078,
+    "validation_warning": "Source selected both threshold and epoch on these same 56 validation clips. This result is not an independent holdout.",
+    "checkpoint_sha256": {
+      "models\\trigger-snn-v1\\snn_seed0.pt": "567a7416f6dedb6ff3c3e34fb86ce6f33edecd12252ea13110cc832905b4f6ba"
+    },
+    "class_accuracy": null,
+    "n": 56,
+    "accuracy": 0.7857142857142857,
+    "precision": 0.52,
+    "recall": 1.0,
+    "f1": 0.6842105263157895,
+    "specificity": 0.7209302325581395,
+    "balanced_accuracy": 0.8604651162790697,
+    "false_positive_rate": 0.2790697674418605,
+    "false_negative_rate": 0.0,
+    "npv": 1.0,
+    "roc_auc": 0.9033989266547406,
+    "average_precision": 0.7147321306144835,
+    "tp": 13,
+    "tn": 31,
+    "fp": 12,
+    "fn": 0
+  },
+  {
+    "id": "small",
+    "name": "MobileNetV3 Small",
+    "window_s": 2,
+    "threshold": 0.47,
+    "mean_window_ms": 15.845724987836244,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.9230769230769231,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "specificity": 0.8888888888888888,
+        "balanced_accuracy": 0.9444444444444444,
+        "false_positive_rate": 0.11111111111111116,
+        "false_negative_rate": 0.0,
+        "npv": 1.0,
+        "roc_auc": 0.988081507112649,
+        "average_precision": 0.9707515713113891,
+        "tp": 68,
+        "tn": 136,
+        "fp": 17,
+        "fn": 0,
+        "class_accuracy": 0.9411764705882353,
+        "accuracy_ci95": {
+          "low": 0.8802761330398732,
+          "high": 0.9514210147229352,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.9465286634799324,
+          "high": 1.0000000000000002,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.7028462911516989,
+          "high": 0.8712100185598716,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8,
+        "precision": 0.6363636363636364,
+        "recall": 0.8235294117647058,
+        "f1": 0.717948717948718,
+        "specificity": 0.7894736842105263,
+        "balanced_accuracy": 0.8065015479876161,
+        "false_positive_rate": 0.21052631578947367,
+        "false_negative_rate": 0.17647058823529416,
+        "npv": 0.9090909090909091,
+        "roc_auc": 0.871517027863777,
+        "average_precision": 0.7833524298057172,
+        "tp": 14,
+        "tn": 30,
+        "fp": 8,
+        "fn": 3,
+        "class_accuracy": 0.7272727272727273,
+        "accuracy_ci95": {
+          "low": 0.6763512084273645,
+          "high": 0.8844778509023857,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5897054143116658,
+          "high": 0.9380887336237884,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.42951708090131546,
+          "high": 0.8026679532963353,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.7321428571428571,
+        "precision": 0.45454545454545453,
+        "recall": 0.7692307692307693,
+        "f1": 0.5714285714285714,
+        "specificity": 0.7209302325581395,
+        "balanced_accuracy": 0.7450805008944543,
+        "false_positive_rate": 0.2790697674418605,
+        "false_negative_rate": 0.23076923076923073,
+        "npv": 0.9117647058823529,
+        "roc_auc": 0.8604651162790697,
+        "average_precision": 0.813196452670137,
+        "tp": 10,
+        "tn": 31,
+        "fp": 12,
+        "fn": 3,
+        "class_accuracy": 0.5535714285714286,
+        "accuracy_ci95": {
+          "low": 0.6040544407084522,
+          "high": 0.8304269458149806,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.4974362405327324,
+          "high": 0.9182047128150121,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.2692029418081373,
+          "high": 0.6534020467926458,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 120,
+      "fit_clips": 221,
+      "head_seeds": 3,
+      "method": "Frozen official pretrained backbone; best tuning-loss heads."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 5.376913070678711,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\small.pt": "f201a4fc1536cfeaea9901edb9a3a7771016dea53c6c7b44fe50d1bacfc499a1",
+      "audio_detector\\out\\suite\\small-backbone.pt": "26a957a8db1d367168446c1f41dfdf566554b4c3ba264021cff8cc40991aa94c"
+    },
+    "class_accuracy": 0.5535714285714286,
+    "n": 56,
+    "accuracy": 0.7321428571428571,
+    "precision": 0.45454545454545453,
+    "recall": 0.7692307692307693,
+    "f1": 0.5714285714285714,
+    "specificity": 0.7209302325581395,
+    "balanced_accuracy": 0.7450805008944543,
+    "false_positive_rate": 0.2790697674418605,
+    "false_negative_rate": 0.23076923076923073,
+    "npv": 0.9117647058823529,
+    "roc_auc": 0.8604651162790697,
+    "average_precision": 0.813196452670137,
+    "tp": 10,
+    "tn": 31,
+    "fp": 12,
+    "fn": 3
+  },
+  {
+    "id": "large",
+    "name": "MobileNetV3 Large",
+    "window_s": 2,
+    "threshold": 0.29,
+    "mean_window_ms": 21.314366662409157,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.832579185520362,
+        "precision": 0.6476190476190476,
+        "recall": 1.0,
+        "f1": 0.7861271676300579,
+        "specificity": 0.7581699346405228,
+        "balanced_accuracy": 0.8790849673202614,
+        "false_positive_rate": 0.24183006535947715,
+        "false_negative_rate": 0.0,
+        "npv": 1.0,
+        "roc_auc": 0.9938485198000769,
+        "average_precision": 0.9879495164052343,
+        "tp": 68,
+        "tn": 116,
+        "fp": 37,
+        "fn": 0,
+        "class_accuracy": 0.9592760180995475,
+        "accuracy_ci95": {
+          "low": 0.777766464952996,
+          "high": 0.8760275495985165,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.9465286634799324,
+          "high": 1.0000000000000002,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.5525114869310644,
+          "high": 0.7323064522612942,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8545454545454545,
+        "precision": 0.68,
+        "recall": 1.0,
+        "f1": 0.8095238095238095,
+        "specificity": 0.7894736842105263,
+        "balanced_accuracy": 0.8947368421052632,
+        "false_positive_rate": 0.21052631578947367,
+        "false_negative_rate": 0.0,
+        "npv": 1.0,
+        "roc_auc": 0.9365325077399381,
+        "average_precision": 0.8569017339210858,
+        "tp": 17,
+        "tn": 30,
+        "fp": 8,
+        "fn": 0,
+        "class_accuracy": 0.7272727272727273,
+        "accuracy_ci95": {
+          "low": 0.7383908706854809,
+          "high": 0.9244071085224055,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.8156818649911564,
+          "high": 1.0,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.48410269273102785,
+          "high": 0.8279480969309172,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.6428571428571429,
+        "precision": 0.3793103448275862,
+        "recall": 0.8461538461538461,
+        "f1": 0.5238095238095238,
+        "specificity": 0.5813953488372093,
+        "balanced_accuracy": 0.7137745974955277,
+        "false_positive_rate": 0.41860465116279066,
+        "false_negative_rate": 0.15384615384615385,
+        "npv": 0.9259259259259259,
+        "roc_auc": 0.8443649373881932,
+        "average_precision": 0.821992110453649,
+        "tp": 11,
+        "tn": 25,
+        "fp": 18,
+        "fn": 2,
+        "class_accuracy": 0.6607142857142857,
+        "accuracy_ci95": {
+          "low": 0.5119388780139988,
+          "high": 0.7554342829234983,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5776536898051827,
+          "high": 0.9567418216419175,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.22688022100810187,
+          "high": 0.5599745579401101,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 120,
+      "fit_clips": 221,
+      "head_seeds": 3,
+      "method": "Frozen official pretrained backbone; best tuning-loss heads."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 14.373575210571289,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\large.pt": "f8cf483af8dd51b59d2e9b627c98b38a653ff6b5868e75abb9414e7d71b1adfc",
+      "audio_detector\\out\\suite\\large-backbone.pt": "9c14968b545addda6d9e6ae1a42b40f3082fb6225d2afb9e352e7a6cbe9217c3"
+    },
+    "class_accuracy": 0.6607142857142857,
+    "n": 56,
+    "accuracy": 0.6428571428571429,
+    "precision": 0.3793103448275862,
+    "recall": 0.8461538461538461,
+    "f1": 0.5238095238095238,
+    "specificity": 0.5813953488372093,
+    "balanced_accuracy": 0.7137745974955277,
+    "false_positive_rate": 0.41860465116279066,
+    "false_negative_rate": 0.15384615384615385,
+    "npv": 0.9259259259259259,
+    "roc_auc": 0.8443649373881932,
+    "average_precision": 0.821992110453649,
+    "tp": 11,
+    "tn": 25,
+    "fp": 18,
+    "fn": 2
+  },
+  {
+    "id": "mn10as",
+    "name": "EfficientAT MobileNet",
+    "window_s": 2,
+    "threshold": 0.69,
+    "mean_window_ms": 35.30498334536484,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.9773755656108597,
+        "precision": 0.9701492537313433,
+        "recall": 0.9558823529411765,
+        "f1": 0.9629629629629629,
+        "specificity": 0.9869281045751634,
+        "balanced_accuracy": 0.97140522875817,
+        "false_positive_rate": 0.013071895424836555,
+        "false_negative_rate": 0.044117647058823484,
+        "npv": 0.9805194805194806,
+        "roc_auc": 0.9967320261437909,
+        "average_precision": 0.9933756588376365,
+        "tp": 65,
+        "tn": 151,
+        "fp": 2,
+        "fn": 3,
+        "class_accuracy": 0.9457013574660633,
+        "accuracy_ci95": {
+          "low": 0.9481406474774873,
+          "high": 0.9902983802120983,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.8781280481750391,
+          "high": 0.9848833802919581,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.8975344443664828,
+          "high": 0.9917753051611018,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8909090909090909,
+        "precision": 0.9230769230769231,
+        "recall": 0.7058823529411765,
+        "f1": 0.8,
+        "specificity": 0.9736842105263158,
+        "balanced_accuracy": 0.8397832817337462,
+        "false_positive_rate": 0.02631578947368418,
+        "false_negative_rate": 0.2941176470588235,
+        "npv": 0.8809523809523809,
+        "roc_auc": 0.9442724458204335,
+        "average_precision": 0.8848569813723268,
+        "tp": 12,
+        "tn": 37,
+        "fp": 1,
+        "fn": 5,
+        "class_accuracy": 0.7818181818181819,
+        "accuracy_ci95": {
+          "low": 0.7817445091344686,
+          "high": 0.9490327499921756,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.46866889933460787,
+          "high": 0.8672001038970448,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.6668604907890129,
+          "high": 0.9862895787574429,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.8392857142857143,
+        "precision": 0.625,
+        "recall": 0.7692307692307693,
+        "f1": 0.6896551724137931,
+        "specificity": 0.8604651162790697,
+        "balanced_accuracy": 0.8148479427549196,
+        "false_positive_rate": 0.13953488372093026,
+        "false_negative_rate": 0.23076923076923073,
+        "npv": 0.925,
+        "roc_auc": 0.9105545617173524,
+        "average_precision": 0.8459384818080471,
+        "tp": 10,
+        "tn": 37,
+        "fp": 6,
+        "fn": 3,
+        "class_accuracy": 0.7678571428571429,
+        "accuracy_ci95": {
+          "low": 0.7219379333025084,
+          "high": 0.9130733239240472,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.4974362405327324,
+          "high": 0.9182047128150121,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.386410405455033,
+          "high": 0.81518767441136,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 120,
+      "fit_clips": 221,
+      "head_seeds": 3,
+      "method": "Frozen official pretrained backbone; best tuning-loss heads."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 24.266069412231445,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\mn10as.pt": "9b988060b1becd0516beed8b9043173d34144a3f50b7b62c9439deee9822b567",
+      "audio_detector\\out\\suite\\mn10as-backbone.pt": "4c4ebe8b051839e793c069eeb5aec4f58c2c4c2330e451959ee6929b86e36c98"
+    },
+    "class_accuracy": 0.7678571428571429,
+    "n": 56,
+    "accuracy": 0.8392857142857143,
+    "precision": 0.625,
+    "recall": 0.7692307692307693,
+    "f1": 0.6896551724137931,
+    "specificity": 0.8604651162790697,
+    "balanced_accuracy": 0.8148479427549196,
+    "false_positive_rate": 0.13953488372093026,
+    "false_negative_rate": 0.23076923076923073,
+    "npv": 0.925,
+    "roc_auc": 0.9105545617173524,
+    "average_precision": 0.8459384818080471,
+    "tp": 10,
+    "tn": 37,
+    "fp": 6,
+    "fn": 3
+  },
+  {
+    "id": "cnn14",
+    "name": "PANNs CNN14",
+    "window_s": 2,
+    "threshold": 0.48,
+    "mean_window_ms": 134.6620416782874,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.8778280542986425,
+        "precision": 0.7469879518072289,
+        "recall": 0.9117647058823529,
+        "f1": 0.8211920529801324,
+        "specificity": 0.8627450980392157,
+        "balanced_accuracy": 0.8872549019607843,
+        "false_positive_rate": 0.13725490196078427,
+        "false_negative_rate": 0.08823529411764708,
+        "npv": 0.9565217391304348,
+        "roc_auc": 0.9408881199538639,
+        "average_precision": 0.8957878409853853,
+        "tp": 62,
+        "tn": 132,
+        "fp": 21,
+        "fn": 6,
+        "class_accuracy": 0.7601809954751131,
+        "accuracy_ci95": {
+          "low": 0.8280832081105388,
+          "high": 0.9146623730466213,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.820562308768552,
+          "high": 0.9589318846855098,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.6439770378335451,
+          "high": 0.8281476887288545,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8,
+        "precision": 0.6666666666666666,
+        "recall": 0.7058823529411765,
+        "f1": 0.6857142857142857,
+        "specificity": 0.8421052631578947,
+        "balanced_accuracy": 0.7739938080495357,
+        "false_positive_rate": 0.1578947368421053,
+        "false_negative_rate": 0.2941176470588235,
+        "npv": 0.8648648648648649,
+        "roc_auc": 0.8436532507739938,
+        "average_precision": 0.7674284417880243,
+        "tp": 12,
+        "tn": 32,
+        "fp": 6,
+        "fn": 5,
+        "class_accuracy": 0.7454545454545455,
+        "accuracy_ci95": {
+          "low": 0.6763512084273645,
+          "high": 0.8844778509023857,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.46866889933460787,
+          "high": 0.8672001038970448,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.437494672959457,
+          "high": 0.8372122524916598,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.7857142857142857,
+        "precision": 0.5238095238095238,
+        "recall": 0.8461538461538461,
+        "f1": 0.6470588235294118,
+        "specificity": 0.7674418604651163,
+        "balanced_accuracy": 0.8067978533094813,
+        "false_positive_rate": 0.2325581395348837,
+        "false_negative_rate": 0.15384615384615385,
+        "npv": 0.9428571428571428,
+        "roc_auc": 0.9069767441860465,
+        "average_precision": 0.8371595724536901,
+        "tp": 11,
+        "tn": 33,
+        "fp": 10,
+        "fn": 2,
+        "class_accuracy": 0.8392857142857143,
+        "accuracy_ci95": {
+          "low": 0.6618053643659525,
+          "high": 0.8729409575090417,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5776536898051827,
+          "high": 0.9567418216419175,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.323695345828449,
+          "high": 0.7165599389846538,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 120,
+      "fit_clips": 221,
+      "head_seeds": 3,
+      "method": "Frozen official pretrained backbone; best tuning-loss heads."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 311.12549209594727,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\cnn14.pt": "5c646957fd7d07ddf4c7bb72aba7f7382bc14281f0152471a534164bece62948",
+      "audio_detector\\out\\suite\\cnn14-backbone.pt": "6ab44c932ada0917bb9ae2bcd09942ee550129ccd4b933ee6393f9ae26b9239f"
+    },
+    "class_accuracy": 0.8392857142857143,
+    "n": 56,
+    "accuracy": 0.7857142857142857,
+    "precision": 0.5238095238095238,
+    "recall": 0.8461538461538461,
+    "f1": 0.6470588235294118,
+    "specificity": 0.7674418604651163,
+    "balanced_accuracy": 0.8067978533094813,
+    "false_positive_rate": 0.2325581395348837,
+    "false_negative_rate": 0.15384615384615385,
+    "npv": 0.9428571428571428,
+    "roc_auc": 0.9069767441860465,
+    "average_precision": 0.8371595724536901,
+    "tp": 11,
+    "tn": 33,
+    "fp": 10,
+    "fn": 2
+  },
+  {
+    "id": "legacy5s",
+    "name": "MobileNetV3 Small \u00b7 5 s",
+    "window_s": 5,
+    "threshold": 0.39,
+    "mean_window_ms": 25.456383329583332,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.8914027149321267,
+        "precision": 0.75,
+        "recall": 0.9705882352941176,
+        "f1": 0.8461538461538461,
+        "specificity": 0.8562091503267973,
+        "balanced_accuracy": 0.9133986928104575,
+        "false_positive_rate": 0.14379084967320266,
+        "false_negative_rate": 0.02941176470588236,
+        "npv": 0.9849624060150376,
+        "roc_auc": 0.9814494425221069,
+        "average_precision": 0.9611810928485002,
+        "tp": 66,
+        "tn": 131,
+        "fp": 22,
+        "fn": 2,
+        "class_accuracy": 0.918552036199095,
+        "accuracy_ci95": {
+          "low": 0.8435010659509341,
+          "high": 0.9259299851879206,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.8989536863477723,
+          "high": 0.9918968204568699,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.6503697004398818,
+          "high": 0.8287167662276731,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.7272727272727273,
+        "precision": 0.5384615384615384,
+        "recall": 0.8235294117647058,
+        "f1": 0.6511627906976745,
+        "specificity": 0.6842105263157895,
+        "balanced_accuracy": 0.7538699690402477,
+        "false_positive_rate": 0.3157894736842105,
+        "false_negative_rate": 0.17647058823529416,
+        "npv": 0.896551724137931,
+        "roc_auc": 0.8142414860681114,
+        "average_precision": 0.7001378901258546,
+        "tp": 14,
+        "tn": 26,
+        "fp": 12,
+        "fn": 3,
+        "class_accuracy": 0.6181818181818182,
+        "accuracy_ci95": {
+          "low": 0.5976780188832956,
+          "high": 0.8271924806089394,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5897054143116658,
+          "high": 0.9380887336237884,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.35457938746859247,
+          "high": 0.7124414646960837,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.75,
+        "precision": 0.4782608695652174,
+        "recall": 0.8461538461538461,
+        "f1": 0.6111111111111112,
+        "specificity": 0.7209302325581395,
+        "balanced_accuracy": 0.7835420393559929,
+        "false_positive_rate": 0.2790697674418605,
+        "false_negative_rate": 0.15384615384615385,
+        "npv": 0.9393939393939394,
+        "roc_auc": 0.8640429338103757,
+        "average_precision": 0.8202498356344511,
+        "tp": 11,
+        "tn": 31,
+        "fp": 12,
+        "fn": 2,
+        "class_accuracy": 0.625,
+        "accuracy_ci95": {
+          "low": 0.6230735785233289,
+          "high": 0.8448294531172912,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5776536898051827,
+          "high": 0.9567418216419175,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.29237157416647086,
+          "high": 0.6703726266357214,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 120,
+      "fit_clips": 221,
+      "head_seeds": 3,
+      "method": "Frozen official pretrained backbone; best tuning-loss heads."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 5.377841949462891,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\legacy5s.pt": "d245547323bdbd7ff31db7b957b8d09f9ed9b92c4de9ac5dc9082477af037117",
+      "audio_detector\\out\\suite\\small-backbone.pt": "26a957a8db1d367168446c1f41dfdf566554b4c3ba264021cff8cc40991aa94c"
+    },
+    "class_accuracy": 0.625,
+    "n": 56,
+    "accuracy": 0.75,
+    "precision": 0.4782608695652174,
+    "recall": 0.8461538461538461,
+    "f1": 0.6111111111111112,
+    "specificity": 0.7209302325581395,
+    "balanced_accuracy": 0.7835420393559929,
+    "false_positive_rate": 0.2790697674418605,
+    "false_negative_rate": 0.15384615384615385,
+    "npv": 0.9393939393939394,
+    "roc_auc": 0.8640429338103757,
+    "average_precision": 0.8202498356344511,
+    "tp": 11,
+    "tn": 31,
+    "fp": 12,
+    "fn": 2
+  },
+  {
+    "id": "vehicle",
+    "name": "MobileNetV3 Small \u00b7 balanced classes",
+    "window_s": 2,
+    "threshold": 0.47,
+    "mean_window_ms": 29.957841674331576,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.918552036199095,
+        "precision": 0.7976190476190477,
+        "recall": 0.9852941176470589,
+        "f1": 0.881578947368421,
+        "specificity": 0.8888888888888888,
+        "balanced_accuracy": 0.9370915032679739,
+        "false_positive_rate": 0.11111111111111116,
+        "false_negative_rate": 0.014705882352941124,
+        "npv": 0.9927007299270073,
+        "roc_auc": 0.9877931564782776,
+        "average_precision": 0.9703588297202902,
+        "tp": 67,
+        "tn": 136,
+        "fp": 17,
+        "fn": 1,
+        "class_accuracy": 0.9276018099547512,
+        "accuracy_ci95": {
+          "low": 0.8749407156551194,
+          "high": 0.9478612754471238,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.9212902687183944,
+          "high": 0.9973993164238932,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.6995818724114105,
+          "high": 0.8696254321036743,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8,
+        "precision": 0.6363636363636364,
+        "recall": 0.8235294117647058,
+        "f1": 0.717948717948718,
+        "specificity": 0.7894736842105263,
+        "balanced_accuracy": 0.8065015479876161,
+        "false_positive_rate": 0.21052631578947367,
+        "false_negative_rate": 0.17647058823529416,
+        "npv": 0.9090909090909091,
+        "roc_auc": 0.8777089783281734,
+        "average_precision": 0.7867209587797823,
+        "tp": 14,
+        "tn": 30,
+        "fp": 8,
+        "fn": 3,
+        "class_accuracy": 0.7090909090909091,
+        "accuracy_ci95": {
+          "low": 0.6763512084273645,
+          "high": 0.8844778509023857,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5897054143116658,
+          "high": 0.9380887336237884,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.42951708090131546,
+          "high": 0.8026679532963353,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.7321428571428571,
+        "precision": 0.45454545454545453,
+        "recall": 0.7692307692307693,
+        "f1": 0.5714285714285714,
+        "specificity": 0.7209302325581395,
+        "balanced_accuracy": 0.7450805008944543,
+        "false_positive_rate": 0.2790697674418605,
+        "false_negative_rate": 0.23076923076923073,
+        "npv": 0.9117647058823529,
+        "roc_auc": 0.8604651162790697,
+        "average_precision": 0.8122914122914124,
+        "tp": 10,
+        "tn": 31,
+        "fp": 12,
+        "fn": 3,
+        "class_accuracy": 0.5178571428571429,
+        "accuracy_ci95": {
+          "low": 0.6040544407084522,
+          "high": 0.8304269458149806,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.4974362405327324,
+          "high": 0.9182047128150121,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.2692029418081373,
+          "high": 0.6534020467926458,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "epochs": 120,
+      "fit_clips": 221,
+      "head_seeds": 3,
+      "method": "Frozen official pretrained backbone; best tuning-loss heads."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 5.377389907836914,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\vehicle.pt": "4bec12ef06ffab28adbd67e70cf53cda38a421ea6aed0fa62021805a7b26a440",
+      "audio_detector\\out\\suite\\small-backbone.pt": "26a957a8db1d367168446c1f41dfdf566554b4c3ba264021cff8cc40991aa94c"
+    },
+    "class_accuracy": 0.5178571428571429,
+    "n": 56,
+    "accuracy": 0.7321428571428571,
+    "precision": 0.45454545454545453,
+    "recall": 0.7692307692307693,
+    "f1": 0.5714285714285714,
+    "specificity": 0.7209302325581395,
+    "balanced_accuracy": 0.7450805008944543,
+    "false_positive_rate": 0.2790697674418605,
+    "false_negative_rate": 0.23076923076923073,
+    "npv": 0.9117647058823529,
+    "roc_auc": 0.8604651162790697,
+    "average_precision": 0.8122914122914124,
+    "tp": 10,
+    "tn": 31,
+    "fp": 12,
+    "fn": 3
+  },
+  {
+    "id": "pair",
+    "name": "MobileNetV3 Small + EfficientAT MobileNet",
+    "window_s": 2,
+    "threshold": 0.5,
+    "mean_window_ms": 56.03561666794121,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.9638009049773756,
+        "precision": 0.8947368421052632,
+        "recall": 1.0,
+        "f1": 0.9444444444444444,
+        "specificity": 0.9477124183006536,
+        "balanced_accuracy": 0.9738562091503268,
+        "false_positive_rate": 0.05228758169934644,
+        "false_negative_rate": 0.0,
+        "npv": 1.0,
+        "roc_auc": 0.9975009611687813,
+        "average_precision": 0.9944738908696811,
+        "tp": 68,
+        "tn": 145,
+        "fp": 8,
+        "fn": 0,
+        "class_accuracy": 0.9638009049773756,
+        "accuracy_ci95": {
+          "low": 0.9302082736478383,
+          "high": 0.9815452840600529,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.9465286634799324,
+          "high": 1.0000000000000002,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.8058005367767979,
+          "high": 0.9456887381717799,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.9090909090909091,
+        "precision": 0.875,
+        "recall": 0.8235294117647058,
+        "f1": 0.8484848484848485,
+        "specificity": 0.9473684210526315,
+        "balanced_accuracy": 0.8854489164086687,
+        "false_positive_rate": 0.052631578947368474,
+        "false_negative_rate": 0.17647058823529416,
+        "npv": 0.9230769230769231,
+        "roc_auc": 0.9597523219814241,
+        "average_precision": 0.9054133774722012,
+        "tp": 14,
+        "tn": 36,
+        "fp": 2,
+        "fn": 3,
+        "class_accuracy": 0.7818181818181819,
+        "accuracy_ci95": {
+          "low": 0.8042250541602041,
+          "high": 0.9605418449258187,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5897054143116658,
+          "high": 0.9380887336237884,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.6397717273424207,
+          "high": 0.9650225122567585,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.7857142857142857,
+        "precision": 0.5263157894736842,
+        "recall": 0.7692307692307693,
+        "f1": 0.625,
+        "specificity": 0.7906976744186046,
+        "balanced_accuracy": 0.7799642218246869,
+        "false_positive_rate": 0.2093023255813954,
+        "false_negative_rate": 0.23076923076923073,
+        "npv": 0.918918918918919,
+        "roc_auc": 0.8872987477638641,
+        "average_precision": 0.8283588583362339,
+        "tp": 10,
+        "tn": 34,
+        "fp": 9,
+        "fn": 3,
+        "class_accuracy": 0.75,
+        "accuracy_ci95": {
+          "low": 0.6618053643659525,
+          "high": 0.8729409575090417,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.4974362405327324,
+          "high": 0.9182047128150121,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.3170780924511365,
+          "high": 0.7267019483881998,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "method": "Average member window probabilities, then top-half clip aggregation; threshold selected on tuning only."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 29.642982482910156,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\small.pt": "f201a4fc1536cfeaea9901edb9a3a7771016dea53c6c7b44fe50d1bacfc499a1",
+      "audio_detector\\out\\suite\\small-backbone.pt": "26a957a8db1d367168446c1f41dfdf566554b4c3ba264021cff8cc40991aa94c",
+      "audio_detector\\out\\suite\\mn10as.pt": "9b988060b1becd0516beed8b9043173d34144a3f50b7b62c9439deee9822b567",
+      "audio_detector\\out\\suite\\mn10as-backbone.pt": "4c4ebe8b051839e793c069eeb5aec4f58c2c4c2330e451959ee6929b86e36c98"
+    },
+    "class_accuracy": 0.75,
+    "n": 56,
+    "accuracy": 0.7857142857142857,
+    "precision": 0.5263157894736842,
+    "recall": 0.7692307692307693,
+    "f1": 0.625,
+    "specificity": 0.7906976744186046,
+    "balanced_accuracy": 0.7799642218246869,
+    "false_positive_rate": 0.2093023255813954,
+    "false_negative_rate": 0.23076923076923073,
+    "npv": 0.918918918918919,
+    "roc_auc": 0.8872987477638641,
+    "average_precision": 0.8283588583362339,
+    "tp": 10,
+    "tn": 34,
+    "fp": 9,
+    "fn": 3
+  },
+  {
+    "id": "triple",
+    "name": "MobileNetV3 Small + EfficientAT MobileNet + PANNs CNN14",
+    "window_s": 2,
+    "threshold": 0.49,
+    "mean_window_ms": 150.148750001487,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.9502262443438914,
+        "precision": 0.8701298701298701,
+        "recall": 0.9852941176470589,
+        "f1": 0.9241379310344827,
+        "specificity": 0.934640522875817,
+        "balanced_accuracy": 0.9599673202614379,
+        "false_positive_rate": 0.065359477124183,
+        "false_negative_rate": 0.014705882352941124,
+        "npv": 0.9930555555555556,
+        "roc_auc": 0.9946174548250672,
+        "average_precision": 0.98787433511156,
+        "tp": 67,
+        "tn": 143,
+        "fp": 10,
+        "fn": 1,
+        "class_accuracy": 0.9502262443438914,
+        "accuracy_ci95": {
+          "low": 0.9130851615935347,
+          "high": 0.971982926132662,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.9212902687183944,
+          "high": 0.9973993164238932,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.7771820531649677,
+          "high": 0.9279017099376478,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.9090909090909091,
+        "precision": 0.875,
+        "recall": 0.8235294117647058,
+        "f1": 0.8484848484848485,
+        "specificity": 0.9473684210526315,
+        "balanced_accuracy": 0.8854489164086687,
+        "false_positive_rate": 0.052631578947368474,
+        "false_negative_rate": 0.17647058823529416,
+        "npv": 0.9230769230769231,
+        "roc_auc": 0.9535603715170279,
+        "average_precision": 0.9006882006882008,
+        "tp": 14,
+        "tn": 36,
+        "fp": 2,
+        "fn": 3,
+        "class_accuracy": 0.7454545454545455,
+        "accuracy_ci95": {
+          "low": 0.8042250541602041,
+          "high": 0.9605418449258187,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.5897054143116658,
+          "high": 0.9380887336237884,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.6397717273424207,
+          "high": 0.9650225122567585,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.7678571428571429,
+        "precision": 0.5,
+        "recall": 0.7692307692307693,
+        "f1": 0.6060606060606061,
+        "specificity": 0.7674418604651163,
+        "balanced_accuracy": 0.7683363148479427,
+        "false_positive_rate": 0.2325581395348837,
+        "false_negative_rate": 0.23076923076923073,
+        "npv": 0.9166666666666666,
+        "roc_auc": 0.8855098389982111,
+        "average_precision": 0.8242835595776773,
+        "tp": 10,
+        "tn": 33,
+        "fp": 10,
+        "fn": 3,
+        "class_accuracy": 0.7857142857142857,
+        "accuracy_ci95": {
+          "low": 0.6423184678498953,
+          "high": 0.8590062089079119,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "recall_ci95": {
+          "low": 0.4974362405327324,
+          "high": 0.9182047128150121,
+          "confidence": 0.95,
+          "method": "Wilson"
+        },
+        "precision_ci95": {
+          "low": 0.29929800819821695,
+          "high": 0.700701991801783,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "training": {
+      "method": "Average member window probabilities, then top-half clip aggregation; threshold selected on tuning only."
+    },
+    "test_accuracy": null,
+    "test_note": "54 official test WAV clips have no ground-truth drone labels.",
+    "model_mb": 340.7684745788574,
+    "validation_warning": null,
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\small.pt": "f201a4fc1536cfeaea9901edb9a3a7771016dea53c6c7b44fe50d1bacfc499a1",
+      "audio_detector\\out\\suite\\small-backbone.pt": "26a957a8db1d367168446c1f41dfdf566554b4c3ba264021cff8cc40991aa94c",
+      "audio_detector\\out\\suite\\mn10as.pt": "9b988060b1becd0516beed8b9043173d34144a3f50b7b62c9439deee9822b567",
+      "audio_detector\\out\\suite\\mn10as-backbone.pt": "4c4ebe8b051839e793c069eeb5aec4f58c2c4c2330e451959ee6929b86e36c98",
+      "audio_detector\\out\\suite\\cnn14.pt": "5c646957fd7d07ddf4c7bb72aba7f7382bc14281f0152471a534164bece62948",
+      "audio_detector\\out\\suite\\cnn14-backbone.pt": "6ab44c932ada0917bb9ae2bcd09942ee550129ccd4b933ee6393f9ae26b9239f"
+    },
+    "class_accuracy": 0.7857142857142857,
+    "n": 56,
+    "accuracy": 0.7678571428571429,
+    "precision": 0.5,
+    "recall": 0.7692307692307693,
+    "f1": 0.6060606060606061,
+    "specificity": 0.7674418604651163,
+    "balanced_accuracy": 0.7683363148479427,
+    "false_positive_rate": 0.2325581395348837,
+    "false_negative_rate": 0.23076923076923073,
+    "npv": 0.9166666666666666,
+    "roc_auc": 0.8855098389982111,
+    "average_precision": 0.8242835595776773,
+    "tp": 10,
+    "tn": 33,
+    "fp": 10,
+    "fn": 3
+  },
+  {
+    "id": "eff500",
+    "name": "EfficientAT \u00b7 500 ms",
+    "window_s": 0.5,
+    "threshold": 0.9850000000000004,
+    "splits": {
+      "train": {
+        "n": 221,
+        "accuracy": 0.8099547511312217,
+        "precision": 0.9642857142857143,
+        "recall": 0.39705882352941174,
+        "f1": 0.5625,
+        "specificity": 0.9934640522875817,
+        "balanced_accuracy": 0.6952614379084967,
+        "false_positive_rate": 0.006535947712418277,
+        "false_negative_rate": 0.6029411764705883,
+        "npv": 0.7875647668393783,
+        "roc_auc": 0.96280276816609,
+        "average_precision": 0.9180918508848518,
+        "tp": 27,
+        "tn": 152,
+        "fp": 1,
+        "fn": 41,
+        "class_accuracy": 0.8733031674208145,
+        "accuracy_ci95": {
+          "low": 0.7531039643618039,
+          "high": 0.8562142668868845,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "tuning": {
+        "n": 55,
+        "accuracy": 0.8,
+        "precision": 1.0,
+        "recall": 0.35294117647058826,
+        "f1": 0.5217391304347826,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.6764705882352942,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.6470588235294117,
+        "npv": 0.7755102040816326,
+        "roc_auc": 0.8823529411764706,
+        "average_precision": 0.8363761934314334,
+        "tp": 6,
+        "tn": 38,
+        "fp": 0,
+        "fn": 11,
+        "class_accuracy": 0.6545454545454545,
+        "accuracy_ci95": {
+          "low": 0.6763512084273645,
+          "high": 0.8844778509023857,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "validation": {
+        "n": 56,
+        "accuracy": 0.8928571428571429,
+        "precision": 1.0,
+        "recall": 0.5384615384615384,
+        "f1": 0.7,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.7692307692307692,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.46153846153846156,
+        "npv": 0.8775510204081632,
+        "roc_auc": 0.8389982110912343,
+        "average_precision": 0.7964262628128176,
+        "tp": 7,
+        "tn": 43,
+        "fp": 0,
+        "fn": 6,
+        "class_accuracy": 0.5892857142857143,
+        "accuracy_ci95": {
+          "low": 0.785315548289289,
+          "high": 0.9499606442888283,
+          "confidence": 0.95,
+          "method": "Wilson"
+        }
+      },
+      "test": null
+    },
+    "mean_window_ms": 30.973593331873417,
+    "model_mb": 24.266069412231445,
+    "training": {
+      "fit_clips": 221,
+      "epochs": 100,
+      "head_seeds": 3,
+      "synthetic_negative_windows": 600,
+      "method": "Frozen AudioSet backbone; new 500 ms heads; threshold selected on 55 tuning clips only."
+    },
+    "class_accuracy": 0.5892857142857143,
+    "n": 56,
+    "accuracy": 0.8928571428571429,
+    "precision": 1.0,
+    "recall": 0.5384615384615384,
+    "f1": 0.7,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.7692307692307692,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.46153846153846156,
+    "npv": 0.8775510204081632,
+    "roc_auc": 0.8389982110912343,
+    "average_precision": 0.7964262628128176,
+    "tp": 7,
+    "tn": 43,
+    "fp": 0,
+    "fn": 6,
+    "seconds": 309.69338999997126,
+    "test_note": "54 official test WAVs are unlabeled",
+    "checkpoint_sha256": {
+      "audio_detector\\out\\suite\\eff500.pt": "06986910fdc5b1f0e160d696e254d33a20c92becf4f685318aee2516ff9041a0",
+      "audio_detector\\out\\suite\\mn10as-backbone.pt": "4c4ebe8b051839e793c069eeb5aec4f58c2c4c2330e451959ee6929b86e36c98"
+    },
+    "validation_warning": null,
+    "external_background_check": {
+      "id": "eff500",
+      "threshold": 0.9850000000000004,
+      "false_wakes": 1,
+      "negative_clips": 64,
+      "false_positive_rate": 0.015625,
+      "by_class": {
+        "breathing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "clock_tick": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "coughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "keyboard_typing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "laughing": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "snoring": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "vacuum_cleaner": {
+          "n": 8,
+          "false_wakes": 0
+        },
+        "washing_machine": {
+          "n": 8,
+          "false_wakes": 1
+        }
+      },
+      "seconds": 52.6400778000243
+    }
+  }
+]

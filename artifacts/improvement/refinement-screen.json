@@ -1,0 +1,41 @@
+[
+  {
+    "mode": "baseline",
+    "images": 40,
+    "mean_incremental_ms": 529.4887725016451,
+    "drone_AP50": 0.4375271463103392,
+    "drone_AP50_95": 0.1911814164571038,
+    "drone_precision_at_025": 0.4117647058823529,
+    "drone_recall_at_025": 0.6363636363636364,
+    "drone_f1_at_025": 0.5,
+    "tp": 14,
+    "fp": 20,
+    "fn": 8
+  },
+  {
+    "mode": "roi",
+    "images": 40,
+    "mean_incremental_ms": 872.871480001777,
+    "drone_AP50": 0.4958042219978848,
+    "drone_AP50_95": 0.3031332233893057,
+    "drone_precision_at_025": 0.36538461538461536,
+    "drone_recall_at_025": 0.8636363636363636,
+    "drone_f1_at_025": 0.5135135135135135,
+    "tp": 19,
+    "fp": 33,
+    "fn": 3
+  },
+  {
+    "mode": "quad",
+    "images": 40,
+    "mean_incremental_ms": 2061.5761599998223,
+    "drone_AP50": 0.40614600093913306,
+    "drone_AP50_95": 0.20416287873250463,
+    "drone_precision_at_025": 0.27586206896551724,
+    "drone_recall_at_025": 0.7272727272727273,
+    "drone_f1_at_025": 0.4,
+    "tp": 16,
+    "fp": 42,
+    "fn": 6
+  }
+]

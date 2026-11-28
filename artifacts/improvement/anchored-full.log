@@ -1,0 +1,10 @@
+rfdetr-anchored valid 0 / 422
+rfdetr-anchored valid 50 / 422
+rfdetr-anchored valid 100 / 422
+rfdetr-anchored valid 150 / 422
+rfdetr-anchored valid 200 / 422
+rfdetr-anchored valid 250 / 422
+rfdetr-anchored valid 300 / 422
+rfdetr-anchored valid 350 / 422
+rfdetr-anchored valid 400 / 422
+{"validation": {"boxes": {"drone_AP50": 0.5225807848025043, "drone_AP50_95": 0.25670636386883566, "drone_precision_at_025": 0.4346793349168646, "drone_recall_at_025": 0.6630434782608695, "drone_f1_at_025": 0.5251076040172167, "tp": 183, "fp": 238, "fn": 93}, "image_presence": {"n": 422, "accuracy": 0.7085308056872038, "precision": 0.7011494252873564, "recall": 0.9277566539923955, "f1": 0.7986906710310966, "specificity": 0.34591194968553457, "balanced_accuracy": 0.6368343018389651, "false_positive_rate": 0.6540880503144654, "false_negative_rate": 0.07224334600760456, "tp": 244, "tn": 55, "fp": 104, "fn": 19}, "mean_inference_ms": 938.0959116390877}}

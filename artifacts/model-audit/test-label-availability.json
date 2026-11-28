@@ -1,0 +1,31 @@
+{
+  "Acoustic-to-Visual Drone Detection.tar.gz": {
+    "test_images": 0,
+    "test_wavs": 54,
+    "test_manifests": [
+      {
+        "path": "challenge-5-acoustic-visual-cuas/dataset/test/labels.jsonl",
+        "rows": 54,
+        "fields": [
+          "audio",
+          "id",
+          "spectrogram",
+          "split",
+          "video"
+        ],
+        "boolean_drone_labels": 0
+      }
+    ]
+  },
+  "Small Aircraft Detection and Tracking.tar.gz": {
+    "test_images": 328,
+    "test_wavs": 0,
+    "test_manifests": [
+      {
+        "path": "challenge-1-cuas-tracking/dataset/test/_annotations.coco.json",
+        "images": 328,
+        "ground_truth_boxes": 0
+      }
+    ]
+  }
+}

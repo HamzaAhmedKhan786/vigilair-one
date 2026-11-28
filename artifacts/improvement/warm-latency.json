@@ -1,0 +1,47 @@
+{
+  "threads": 2,
+  "note": "Warm local CPU latency on sample inputs, measured with training stopped. Capture/window time is separate; no wattage measured.",
+  "audio": {
+    "lif250": {
+      "mean_ms": 2.4743366753682494,
+      "p95_ms": 4.143425010261124,
+      "samples": 30
+    },
+    "eff500": {
+      "mean_ms": 30.973593331873417,
+      "p95_ms": 43.52855499018915,
+      "samples": 30
+    },
+    "trigger250": {
+      "mean_ms": 12.31449333524021,
+      "p95_ms": 21.101515006739636,
+      "samples": 30
+    }
+  },
+  "visual": {
+    "yolov8": {
+      "mean_ms": 75.50542000099085,
+      "p95_ms": 131.85450501623558,
+      "samples": 10,
+      "includes_tracker": true
+    },
+    "yolo": {
+      "mean_ms": 124.81946999323554,
+      "p95_ms": 209.36462000245223,
+      "samples": 10,
+      "includes_tracker": true
+    },
+    "rfdetr": {
+      "mean_ms": 492.9721700027585,
+      "p95_ms": 605.6131499848561,
+      "samples": 10,
+      "includes_tracker": true
+    },
+    "rfdetr-quality": {
+      "mean_ms": 866.4168400107883,
+      "p95_ms": 1257.3452599812294,
+      "samples": 10,
+      "includes_tracker": true
+    }
+  }
+}

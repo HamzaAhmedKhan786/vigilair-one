@@ -1,0 +1,10 @@
+{
+  "source_name": "rfdetr-final",
+  "filter_name": "rfdetr-final-exclusive",
+  "weights": "artifacts/improvement/rfdetr-final-onnx/rfdetr-nano.onnx",
+  "checkpoint": "artifacts/improvement/rfdetr-best-final.pth",
+  "epochs": 3,
+  "fine_tune_run_epochs": 3,
+  "selected_fine_tune_epoch": 2,
+  "reason": "Highest box F1 among the evaluated fast RF candidates, with AP50 above baseline and fewer false boxes."
+}

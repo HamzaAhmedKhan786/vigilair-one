@@ -6,6 +6,7 @@ async function setup(page,context,state){
    const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
    window.testMedia=[]
    navigator.mediaDevices.getUserMedia=async options=>{
+     if(options.video){window.testVideoAttempts=(window.testVideoAttempts??0)+1;if(window.testDenyVideo)throw new DOMException('Permission denied','NotAllowedError')}
      const stream=await original(options)
      window.testMedia.push({audio:Boolean(options.audio),video:Boolean(options.video),at:Date.now(),stream})
      return stream
@@ -16,11 +17,13 @@ async function setup(page,context,state){
    if(path==='/api/model-lab/comparison')return route.fulfill({json:{audio:[{id:'lif250',name:'LIF SNN · 250 ms',window_s:.25,threshold:.93,available:true}],visual:[]}})
    if(path==='/api/model-lab/warm-audio')return route.fulfill({json:{ready:true}})
    if(path==='/api/model-lab/background'){
+     state.expired=false
      state.backgroundBytes=route.request().postDataBuffer().length
      return route.fulfill({json:{id:'00000000-0000-0000-0000-000000000001',seconds:3,rms_dbfs:-35}})
    }
    if(path==='/api/model-lab/audio'){
      state.audio.push({at:Date.now(),bytes:route.request().postDataBuffer().length,profile:url.searchParams.get('background_id')})
+     if(url.searchParams.has('background_id')&&state.expired)return route.fulfill({status:422,json:{detail:'Background calibration expired; recalibrate this microphone'}})
      const eligible=Boolean(url.searchParams.get('background_id')&&state.novel)
      return route.fulfill({json:{score:.99,threshold:.93,wake_eligible:eligible,
        suppression_reason:eligible?null:url.searchParams.has('background_id')?'Matches calibrated background':'Background calibration required',
@@ -105,5 +108,35 @@ test('camera searches without timeout, tracks, and switches off after confirmed 
  expect(await page.evaluate(()=>window.testMedia.filter(x=>x.video).length)).toBe(1)
  state.novel=false
  await expect(page.getByLabel('Camera lifecycle')).toContainText('Camera stage: listening',{timeout:4000})
+ await page.getByRole('button',{name:'Stop listening',exact:true}).click()
+})
+
+
+test('lost background calibration disarms the cue and can be recalibrated without restarting',async({page,context})=>{
+ const state={audio:[],novel:false};await setup(page,context,state)
+ const calibrate=page.getByRole('button',{name:'Calibrate from last 3 s (no drone)',exact:true})
+ await expect(calibrate).toBeEnabled({timeout:6000});await calibrate.click()
+ await expect(page.getByText('Audio wake:',{exact:false})).toContainText('armed with measured background')
+ state.expired=true
+ await expect(page.getByText('Audio wake:',{exact:false})).toContainText('disarmed',{timeout:5000})
+ await expect(page.getByLabel('Audio trigger decision')).toContainText('calibration required')
+ expect(await page.evaluate(()=>window.testMedia.filter(x=>x.video).length)).toBe(0)
+ await calibrate.click();state.novel=true
+ await expect(page.getByText('Camera active',{exact:true})).toBeVisible({timeout:5000})
+ await page.getByRole('button',{name:'Stop listening',exact:true}).click()
+})
+
+test('a denied camera request is visible and can be retried after a confirmed cue',async({page,context})=>{
+ const state={audio:[],novel:false};await setup(page,context,state)
+ await page.evaluate(()=>{window.testDenyVideo=true})
+ const calibrate=page.getByRole('button',{name:'Calibrate from last 3 s (no drone)',exact:true})
+ await expect(calibrate).toBeEnabled({timeout:6000});await calibrate.click();state.novel=true
+ await expect(page.getByLabel('Camera access error')).toContainText('blocked',{timeout:5000})
+ expect(await page.evaluate(()=>window.testVideoAttempts)).toBe(1)
+ const before=state.audio.length;await expect.poll(()=>state.audio.length).toBeGreaterThan(before+2)
+ await page.evaluate(()=>{window.testDenyVideo=false})
+ await page.getByRole('button',{name:'Retry camera',exact:true}).click()
+ await expect(page.getByText('Camera active',{exact:true})).toBeVisible({timeout:5000})
+ expect(await page.evaluate(()=>window.testVideoAttempts)).toBe(2)
  await page.getByRole('button',{name:'Stop listening',exact:true}).click()
 })

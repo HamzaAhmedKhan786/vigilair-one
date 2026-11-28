@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-28",
+  "description": "One-epoch CPU fine-tuning baselines on the supplied EDTH sample",
+  "train_images": 859,
+  "validation_images": 422,
+  "validation_drone_boxes": 276,
+  "evaluation": "Drone-only COCO AP plus precision/recall/F1 at confidence 0.25 and box IoU 0.5",
+  "tracking_accuracy_measured": false,
+  "models": [
+    {
+      "drone_AP50": 0.17814667489891187,
+      "drone_AP50_95": 0.0837140683444756,
+      "drone_precision_at_025": 0.6785714285714286,
+      "drone_recall_at_025": 0.06884057971014493,
+      "drone_f1_at_025": 0.125,
+      "tp": 19,
+      "fp": 9,
+      "fn": 257,
+      "validation_images": 422,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "mean_inference_ms": 54.586661283138056,
+      "pipeline": "yolo",
+      "epochs": 1
+    },
+    {
+      "drone_AP50": 0.40926940749824087,
+      "drone_AP50_95": 0.1803414447718126,
+      "drone_precision_at_025": 0.423728813559322,
+      "drone_recall_at_025": 0.5434782608695652,
+      "drone_f1_at_025": 0.47619047619047616,
+      "tp": 150,
+      "fp": 204,
+      "fn": 126,
+      "validation_images": 422,
+      "confidence_cutoff": 0.25,
+      "box_iou_cutoff": 0.5,
+      "mean_inference_ms": 298.00487862183155,
+      "pipeline": "rfdetr",
+      "epochs": 1
+    }
+  ],
+  "checkpoint_sha256": {
+    "drone-yolo26n.pt": "1836d609ea498de5c8e9b6b97a7c04d7734dafae4813ca792a76a3a92f3a46a3",
+    "drone-rfdetr-nano.onnx": "1d83f1a1b5f8eaa7a388654447a7447e725cf460f6d612da58f77a9222313417",
+    "drone-rfdetr-nano.pth": "bd63da27c7cf3cb4a106b5ba8f7170dbfb2354f3c187006e46ad07daee94af9c"
+  },
+  "package_versions": {
+    "torch": "2.15.0",
+    "rfdetr": "1.12.1",
+    "ultralytics": "8.4.220",
+    "onnxruntime": "1.32.0",
+    "pycocotools": "2.0.11"
+  }
+}

@@ -1,0 +1,29 @@
+yolo26-refined train 0 / 859
+yolo26-refined train 50 / 859
+yolo26-refined train 100 / 859
+yolo26-refined train 150 / 859
+yolo26-refined train 200 / 859
+yolo26-refined train 250 / 859
+yolo26-refined train 300 / 859
+yolo26-refined train 350 / 859
+yolo26-refined train 400 / 859
+yolo26-refined train 450 / 859
+yolo26-refined train 500 / 859
+yolo26-refined train 550 / 859
+yolo26-refined train 600 / 859
+yolo26-refined train 650 / 859
+yolo26-refined train 700 / 859
+yolo26-refined train 750 / 859
+yolo26-refined train 800 / 859
+yolo26-refined train 850 / 859
+{"train": {"boxes": {"drone_AP50": 0.8001308451147112, "drone_AP50_95": 0.5100517354671574, "drone_precision_at_025": 0.8791423001949318, "drone_recall_at_025": 0.7618243243243243, "drone_f1_at_025": 0.816289592760181, "tp": 451, "fp": 62, "fn": 141}, "image_presence": {"n": 859, "accuracy": 0.8870779976717112, "precision": 0.9900990099009901, "recall": 0.8445945945945946, "f1": 0.9115770282588879, "specificity": 0.9812734082397003, "balanced_accuracy": 0.9129340014171474, "false_positive_rate": 0.018726591760299626, "false_negative_rate": 0.1554054054054054, "tp": 500, "tn": 262, "fp": 5, "fn": 92}, "mean_inference_ms": 76.89979545426628}}
+yolo26-refined valid 0 / 422
+yolo26-refined valid 50 / 422
+yolo26-refined valid 100 / 422
+yolo26-refined valid 150 / 422
+yolo26-refined valid 200 / 422
+yolo26-refined valid 250 / 422
+yolo26-refined valid 300 / 422
+yolo26-refined valid 350 / 422
+yolo26-refined valid 400 / 422
+{"train": {"boxes": {"drone_AP50": 0.8001308451147112, "drone_AP50_95": 0.5100517354671574, "drone_precision_at_025": 0.8791423001949318, "drone_recall_at_025": 0.7618243243243243, "drone_f1_at_025": 0.816289592760181, "tp": 451, "fp": 62, "fn": 141}, "image_presence": {"n": 859, "accuracy": 0.8870779976717112, "precision": 0.9900990099009901, "recall": 0.8445945945945946, "f1": 0.9115770282588879, "specificity": 0.9812734082397003, "balanced_accuracy": 0.9129340014171474, "false_positive_rate": 0.018726591760299626, "false_negative_rate": 0.1554054054054054, "tp": 500, "tn": 262, "fp": 5, "fn": 92}, "mean_inference_ms": 76.89979545426628}, "validation": {"boxes": {"drone_AP50": 0.46846307137243953, "drone_AP50_95": 0.23408313529271157, "drone_precision_at_025": 0.6739130434782609, "drone_recall_at_025": 0.4492753623188406, "drone_f1_at_025": 0.5391304347826087, "tp": 124, "fp": 60, "fn": 152}, "image_presence": {"n": 422, "accuracy": 0.7298578199052133, "precision": 0.9116022099447514, "recall": 0.6273764258555133, "f1": 0.7432432432432432, "specificity": 0.89937106918239, "balanced_accuracy": 0.7633737475189517, "false_positive_rate": 0.10062893081761007, "false_negative_rate": 0.3726235741444867, "tp": 165, "tn": 143, "fp": 16, "fn": 98}, "mean_inference_ms": 59.24227149552066}}

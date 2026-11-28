@@ -1,0 +1,92 @@
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\detr.py:930: FutureWarning: Use a size-specific class such as `RFDETRSmall` instead (see the migration guide).
+  getattr(variant_obj, "__name__", symbol): variant_obj
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\detr.py:930: FutureWarning: The `RFDETRLargeDeprecated` was deprecated since v1.7.0. It will be removed in v2.0.0.
+  getattr(variant_obj, "__name__", symbol): variant_obj
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\detr.py:930: FutureWarning: Use a size-specific segmentation class such as `RFDETRSegSmall` instead (see the migration guide).
+  getattr(variant_obj, "__name__", symbol): variant_obj
+[2026-11-28 14:32:37] [INFO] rf-detr - Exporting model to onnx format
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:279: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert x.shape[2] % block_size == 0 and x.shape[3] % block_size == 0, (
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:442: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if height % divisor != 0 or width % divisor != 0:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2_with_windowed_attn.py:327: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_channels != self.num_channels:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\backbone\dinov2.py:268: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_patches == num_positions and (height, width) == shape:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\backbone\__init__.py:55: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if cross_attn_feats is None and pos.ndim == 4 and pos.shape[1] == 1:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\transformer.py:1031: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  topk = min(self.num_queries, enc_outputs_class_unselected_gidx.shape[-2])
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\transformer.py:1140: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if refpoint_embed_subset.shape[-2] == 0:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\transformer.py:351: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if pos_tensor.size(-1) == 2:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\transformer.py:353: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  elif pos_tensor.size(-1) == 4:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\torch\__init__.py:2701: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if not condition:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:197: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if n_ref_levels not in (1, self.n_levels):
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:212: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if n_ref_levels == 1:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:214: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if reference_points.shape[-1] == 2:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\ops\modules\ms_deform_attn.py:221: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  elif reference_points.shape[-1] == 4:
+C:\Users\mreha\Desktop\vigilair-one-master\.venv\Lib\site-packages\rfdetr\models\ops\functions\ms_deform_attn_func.py:78: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  value_l_ = value_list[level_index].view(batch_size * n_heads, head_dim, int(height), int(width))
+[2026-11-28 14:32:42] [INFO] rf-detr - Successfully exported ONNX model to: C:\Users\mreha\Documents\Codex\2026-11-28\ok\work\visual-training\runs\rfdetr\onnx\rfdetr-nano.onnx
+Evaluated 1/422
+Evaluated 51/422
+Evaluated 101/422
+Evaluated 151/422
+Evaluated 201/422
+Evaluated 251/422
+Evaluated 301/422
+Evaluated 351/422
+Evaluated 401/422
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.07s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.40s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.180
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.409
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.131
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.215
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.122
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.055
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.287
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.345
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.358
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.343
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.483
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.420
+{
+  "drone_AP50": 0.40926940749824087,
+  "drone_AP50_95": 0.1803414447718126,
+  "drone_precision_at_025": 0.423728813559322,
+  "drone_recall_at_025": 0.5434782608695652,
+  "drone_f1_at_025": 0.47619047619047616,
+  "tp": 150,
+  "fp": 204,
+  "fn": 126,
+  "validation_images": 422,
+  "confidence_cutoff": 0.25,
+  "box_iou_cutoff": 0.5,
+  "mean_inference_ms": 298.00487862183155,
+  "pipeline": "rfdetr",
+  "epochs": 1
+}

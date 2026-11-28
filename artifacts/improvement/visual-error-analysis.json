@@ -1,0 +1,1085 @@
+{
+  "note": "Per-video development analysis; video frames are correlated. Tiny means longest side <16 pixels after full-frame resize to 384. FP counts in a source video do not by themselves establish object-class confusion.",
+  "models": {
+    "rfdetr-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 41,
+          "fp": 12,
+          "fn": 46
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 4,
+          "fp": 68,
+          "fn": 71
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 66,
+          "fp": 5,
+          "fn": 9
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 53,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 66,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 119,
+          "fn": 120
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 31,
+          "fn": 6
+        }
+      }
+    },
+    "yolo-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 1,
+          "fp": 0,
+          "fn": 86
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 0,
+          "fp": 0,
+          "fn": 75
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 18,
+          "fp": 0,
+          "fn": 21
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 0,
+          "fp": 0,
+          "fn": 75
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 8,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 2,
+          "fn": 237
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 17,
+          "fn": 20
+        }
+      }
+    },
+    "yolov8-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 6,
+          "fp": 8,
+          "fn": 81
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 0,
+          "fp": 10,
+          "fn": 75
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 33,
+          "fp": 4,
+          "fn": 6
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 38,
+          "fp": 13,
+          "fn": 37
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 32,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 53,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 59,
+          "fn": 180
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 18,
+          "fn": 19
+        }
+      }
+    },
+    "rfdetr-anchored-exclusive-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 49,
+          "fp": 15,
+          "fn": 38
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 26,
+          "fp": 63,
+          "fn": 49
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 68,
+          "fp": 25,
+          "fn": 7
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 55,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 152,
+          "fn": 87
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 30,
+          "fn": 7
+        }
+      }
+    },
+    "rfdetr-anchored-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 50,
+          "fp": 15,
+          "fn": 37
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 26,
+          "fp": 63,
+          "fn": 49
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 68,
+          "fp": 25,
+          "fn": 7
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 66,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 67,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 152,
+          "fn": 87
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 31,
+          "fn": 6
+        }
+      }
+    },
+    "rfdetr-exclusive-nms-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 40,
+          "fp": 12,
+          "fn": 47
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 4,
+          "fp": 68,
+          "fn": 71
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 66,
+          "fp": 5,
+          "fn": 9
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 42,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 9,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 119,
+          "fn": 120
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 30,
+          "fn": 7
+        }
+      }
+    },
+    "rfdetr-exclusive-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 40,
+          "fp": 12,
+          "fn": 47
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 4,
+          "fp": 68,
+          "fn": 71
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 66,
+          "fp": 5,
+          "fn": 9
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 42,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 9,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 119,
+          "fn": 120
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 30,
+          "fn": 7
+        }
+      }
+    },
+    "rfdetr-final-exclusive-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 40,
+          "fp": 8,
+          "fn": 47
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 18,
+          "fp": 53,
+          "fn": 57
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 66,
+          "fp": 2,
+          "fn": 9
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 27,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 7,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 134,
+          "fn": 105
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 29,
+          "fn": 8
+        }
+      }
+    },
+    "rfdetr-final-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 43,
+          "fp": 8,
+          "fn": 44
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 18,
+          "fp": 53,
+          "fn": 57
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 66,
+          "fp": 2,
+          "fn": 9
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 39,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 56,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 134,
+          "fn": 105
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 32,
+          "fn": 5
+        }
+      }
+    },
+    "rfdetr-head-epoch1-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 42,
+          "fp": 9,
+          "fn": 45
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 22,
+          "fp": 49,
+          "fn": 53
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 58,
+          "fp": 10,
+          "fn": 17
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 43,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 60,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 129,
+          "fn": 110
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 32,
+          "fn": 5
+        }
+      }
+    },
+    "rfdetr-head-exclusive-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 40,
+          "fp": 9,
+          "fn": 47
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 22,
+          "fp": 48,
+          "fn": 53
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 58,
+          "fp": 10,
+          "fn": 17
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 32,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 129,
+          "fn": 110
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 30,
+          "fn": 7
+        }
+      }
+    },
+    "rfdetr-nms-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 41,
+          "fp": 12,
+          "fn": 46
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 4,
+          "fp": 68,
+          "fn": 71
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 66,
+          "fp": 5,
+          "fn": 9
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 53,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 66,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 119,
+          "fn": 120
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 31,
+          "fn": 6
+        }
+      }
+    },
+    "rfdetr-roi-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 60,
+          "fp": 40,
+          "fn": 27
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 27,
+          "fp": 117,
+          "fn": 48
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 69,
+          "fp": 48,
+          "fn": 6
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 71,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 84,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 11,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 163,
+          "fn": 76
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 32,
+          "fn": 5
+        }
+      }
+    },
+    "rfdetr-selected-quality-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 43,
+          "fp": 11,
+          "fn": 44
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 38,
+          "fp": 45,
+          "fn": 37
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 67,
+          "fp": 9,
+          "fn": 8
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 46,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 8,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 158,
+          "fn": 81
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 29,
+          "fn": 8
+        }
+      }
+    },
+    "yolo26-refined-valid-predictions": {
+      "video_groups": {
+        "15": {
+          "images": 74,
+          "targets": 87,
+          "tp": 23,
+          "fp": 4,
+          "fn": 64
+        },
+        "16": {
+          "images": 75,
+          "targets": 75,
+          "tp": 0,
+          "fp": 36,
+          "fn": 75
+        },
+        "17": {
+          "images": 39,
+          "targets": 39,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "18": {
+          "images": 75,
+          "targets": 75,
+          "tp": 62,
+          "fp": 1,
+          "fn": 13
+        },
+        "19": {
+          "images": 36,
+          "targets": 0,
+          "tp": 0,
+          "fp": 18,
+          "fn": 0
+        },
+        "20": {
+          "images": 75,
+          "targets": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "21": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "22": {
+          "images": 24,
+          "targets": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "size_groups": {
+        "under_16px": {
+          "targets": 239,
+          "tp": 102,
+          "fn": 137
+        },
+        "at_least_16px": {
+          "targets": 37,
+          "tp": 22,
+          "fn": 15
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+path: C:/Users/mreha/Desktop/vigilair-one-master/artifacts/visual-training/yolo
+train: images/train
+val: images/valid
+names: [drone, airplane, helicopter]
