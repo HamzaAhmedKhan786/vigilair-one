@@ -13,6 +13,6 @@ $patterns = '-----BEGIN ([A-Z]+ )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|gi
 $matchesInIndex = git grep --cached -IlE -e $patterns
 if ($LASTEXITCODE -gt 1) { throw "Git credential pattern scan failed" }
 if ($matchesInIndex) { throw "Review potential credentials in indexed files: $matchesInIndex" }
-$unsafeRoutes = Select-String -Path backend\*.py -Pattern '@app\.(post|put|patch).*?(weapon|jammer|intercept|actuator|flight-control)' -CaseSensitive:$false
+$unsafeRoutes = Get-ChildItem -LiteralPath backend -Recurse -Filter *.py | Select-String -Pattern '@app\.(post|put|patch).*?(weapon|jammer|intercept|actuator|flight-control)' -CaseSensitive:$false
 if ($unsafeRoutes) { throw "Forbidden physical-control route found: $unsafeRoutes" }
 Write-Host "Git index credential patterns and inline physical-control route patterns: PASS"

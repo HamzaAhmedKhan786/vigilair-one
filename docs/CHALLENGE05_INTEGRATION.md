@@ -10,7 +10,7 @@ The pack's `dataset_card.json` says its labels were teacher and DSP gated and re
 
 ## Configure
 
-Install `requirements.txt`. In local `.env`, set:
+Install `backend/requirements.txt`. In local `.env`, set:
 
 ```text
 CHALLENGE05_DATASET_DIR=C:/path/to/challenge-5-acoustic-visual-cuas
@@ -20,7 +20,7 @@ ACOUSTIC_ONNX_SHA256=<trusted 64-character SHA256>
 
 The model file may instead be at an absolute path. The SHA256 is optional but recommended. The ONNX model must contain `wake_threshold` metadata selected on validation; for an older export, set `ACOUSTIC_WAKE_THRESHOLD` to a threshold chosen on validation. Do not tune on the held-out test split. Keep weights under the ignored `artifacts/` directory or another trusted external location.
 
-If the training machine produces the organizer starter kit's `audio_wake_best.pt`, set `ACOUSTIC_MODEL_PATH` to that file, install `requirements-model-pt.txt`, and set `ACOUSTIC_WAKE_THRESHOLD` explicitly because the `.pt` state dict contains weights only. Set `ACOUSTIC_ARCHITECTURE` to `mobilenet_v3_small` or `resnet18`, matching training. The `.pt` adapter reconstructs the known architecture with no pretrained download and loads only a plain tensor state dict with `torch.load(weights_only=True)` and strict key checking. Arbitrary pickled models and unknown custom architectures are rejected. The same CLI `infer` and `batch` commands accept `.pt` or `.pth` paths.
+If the training machine produces the organizer starter kit's `audio_wake_best.pt`, set `ACOUSTIC_MODEL_PATH` to that file, install `backend/requirements-model-pt.txt`, and set `ACOUSTIC_WAKE_THRESHOLD` explicitly because the `.pt` state dict contains weights only. Set `ACOUSTIC_ARCHITECTURE` to `mobilenet_v3_small` or `resnet18`, matching training. The `.pt` adapter reconstructs the known architecture with no pretrained download and loads only a plain tensor state dict with `torch.load(weights_only=True)` and strict key checking. Arbitrary pickled models and unknown custom architectures are rejected. The same CLI `infer` and `batch` commands accept `.pt` or `.pth` paths.
 
 On the training machine, keep the starter kit's `audio_wake_best.pt` and `audio_wake_cnn.onnx` together with the selected validation threshold, architecture, class order, training commit, dataset split manifest hashes, and each model's SHA256. Transfer the files through a trusted channel into `artifacts/models/` here. The starter kit exports both formats after training; ONNX includes the threshold as metadata, while its `.pt` contains only weights. If a different trainer saves a full pickled model, a wrapper checkpoint, changed class order or different spectrogram preprocessing, provide its model definition and metadata before using it. Do not force it through this adapter.
 

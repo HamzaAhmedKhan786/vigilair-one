@@ -28,4 +28,4 @@ The research API has no physical actuator endpoint. Deploy only on localhost or 
 
 ## Verification and remaining dependencies
 
-Run `scripts/verify_project.ps1`, `npm run test:browser`, and `npm run build`. Browser tests use Playwright Chromium or `PLAYWRIGHT_CHANNEL=msedge`. The registry and UI can run with all four model packages missing. Remaining research dependencies are trusted trained exports with their metadata, licensed evaluation media, calibrated thresholds, a held-out split, measured hardware latency and power, and a supported runtime for each export. No current screen claims these results.
+Run `scripts/verify_project.ps1`, then `npm run test:browser` and `npm run build` inside `frontend/`. Browser tests use Playwright Chromium or `PLAYWRIGHT_CHANNEL=msedge`. The registry and UI can run with all four model packages missing. Remaining research dependencies are trusted trained exports with their metadata, licensed evaluation media, calibrated thresholds, a held-out split, measured hardware latency and power, and a supported runtime for each export. No current screen claims these results.

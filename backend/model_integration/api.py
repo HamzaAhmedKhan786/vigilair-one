@@ -4,7 +4,7 @@ from functools import lru_cache
 
 from fastapi import APIRouter, HTTPException, Request
 
-from backend.config import get_settings
+from backend.core.config import get_settings
 from .acoustic import InvalidModelInput, MAX_PNG_BYTES, ModelUnavailable
 from .dataset import Challenge05Dataset, DatasetError
 from .registry import acoustic_model_from_path

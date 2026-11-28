@@ -30,15 +30,15 @@ The edge box should process frames locally and send metadata rather than full vi
 ## Backend modules
 
 - `backend/main.py`: HTTP contract for health, cameras, observations, replay, tracks, decisions, and incident reports.
-- `backend/schemas.py`: typed payloads and enum-constrained operator actions.
-- `backend/tracker.py`: deterministic in-memory store for the demo; replace with Redis/Postgres for a deployed site.
-- `backend/risk_engine.py`: transparent baseline score, intentionally separate from ML inference.
-- `backend/replay.py`: loads licensed or synthetic scenario data.
-- `backend/config.py`: environment-driven settings and safe path resolution.
-- `backend/geometry.py`: metric path length, distance, heading, ETA, prediction, and closest approach.
-- `backend/association.py`: cross-camera candidate scoring using time, site position, class, and optional appearance.
-- `backend/resource_allocator.py`: simulated allocation of cameras, recorders, and human reviewers only.
-- `backend/ml_risk.py`: optional XGBoost risk layer for a future sufficiently labeled dataset.
+- `backend/core/schemas.py`: typed payloads and enum-constrained operator actions.
+- `backend/tracking/tracker.py`: deterministic in-memory store for the demo; replace with Redis/Postgres for a deployed site.
+- `backend/decision/risk_engine.py`: transparent baseline score, intentionally separate from ML inference.
+- `backend/replay/scenario.py`: loads licensed or synthetic scenario data.
+- `backend/core/config.py`: environment-driven settings and safe path resolution.
+- `backend/tracking/geometry.py`: metric path length, distance, heading, ETA, prediction, and closest approach.
+- `backend/tracking/association.py`: cross-camera candidate scoring using time, site position, class, and optional appearance.
+- `backend/decision/resource_allocator.py`: simulated allocation of cameras, recorders, and human reviewers only.
+- `backend/decision/ml_risk.py`: optional XGBoost risk layer for a future sufficiently labeled dataset.
 
 ## Data flow and timing targets
 
@@ -57,7 +57,7 @@ Multi-site: one gateway per site, central event bus for metadata, tenant/site ID
 
 Every site and observation can carry WGS84 latitude, longitude, and altitude plus a local metric coordinate. Local IDs remain site-scoped; the regional layer creates a global track only when travel time, geodesic distance, class, predicted path, and optional appearance are compatible. Site handoff always remains a reviewable candidate rather than silently merging identities.
 
-`backend/multisite.py` preserves the ordered relationship between a global track, each site-local track ID, geospatial positions, confidence, and handoff state. The demo store is in-memory; production should persist it in a regional database or event stream partitioned by tenant and site.
+`backend/tracking/multisite.py` preserves the ordered relationship between a global track, each site-local track ID, geospatial positions, confidence, and handoff state. The demo store is in-memory; production should persist it in a regional database or event stream partitioned by tenant and site.
 
 ## Safety and security controls
 
