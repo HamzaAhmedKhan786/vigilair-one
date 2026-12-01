@@ -122,13 +122,13 @@ Key documents: [system design](docs/SYSTEM_DESIGN.md), [data contract](docs/DATA
 
 ## Dashboard preview
 
-![VigilairOne operations console at 1440 × 900](docs/screenshots/console-1440.png)
+![VigilairOne Overview at 1440 × 900, showing the fictional hex map and incident queue](docs/screenshots/overview-1440.png)
 
-[View the 1920 × 1080 screenshot](docs/screenshots/console-1920.png)
+[View Overview at 1920 × 1080 in light mode](docs/screenshots/overview-1920-light.png) · [View Research Lab at 1440 × 900](docs/screenshots/research-1440.png) · [View Research Lab at 1920 × 1080 in light mode](docs/screenshots/research-1920-light.png)
 
-The live-demo camera panel uses the project-owned synthetic frame at `public/demo/night-camera-synthetic.png` and overlays the drone and bird detections in the browser.
+The live-demo camera panel uses the project-owned synthetic frame at `frontend/public/demo/night-camera-synthetic.png` and overlays the drone and bird detections in the browser.
 
-![Synthetic night camera source frame](public/demo/night-camera-synthetic.png)
+![Synthetic night camera source frame](frontend/public/demo/night-camera-synthetic.png)
 
 
 ## Control boundary
