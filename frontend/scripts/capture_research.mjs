@@ -27,7 +27,8 @@ try {
       await page.getByRole('button', { name: 'Switch to light mode' }).click()
       await page.getByRole('button', { name: '3D', exact: true }).click()
     }
-    await page.waitForTimeout(600)
+    // The canvas and DOM markers can appear before MapLibre paints its zone layers.
+    await page.waitForTimeout(1800)
     await page.screenshot({ path: fileURLToPath(new URL(`../../docs/screenshots/${name}`, import.meta.url)), animations: 'disabled' })
     await page.close()
   }
