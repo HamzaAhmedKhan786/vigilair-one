@@ -4,7 +4,7 @@ Low-cost aerial awareness and operator decision support for critical-infrastruct
 
 **Overview** opens by default with the fictional MapLibre honeycomb, synthetic replay, incident queue, camera replay, local evidence preview and operator review. **Research Lab** offers virtual sensors, media uploads, annotations, WAV analysis, model-package readiness and mathematical validation. Both use shared application state and the same FastAPI services. Optional local camera and microphone toggles support hardware-free input checks; drone classification remains unavailable without validated model weights. See [Research demonstration](docs/RESEARCH_DEMO.md) for provenance, setup, endpoints and limits.
 
-Dashboard captures: [Overview 1440×900 dark 2D](docs/screenshots/overview-1440.png), [Overview 1920×1080 light 3D](docs/screenshots/overview-1920-light.png), [Research Lab dark 2D](docs/screenshots/research-1440.png), and [Research Lab light 3D](docs/screenshots/research-1920-light.png). Capture the running API and Vite app again with `node scripts/capture_research.mjs` from `frontend/`.
+Dashboard captures: [Overview 1920×1080 light 3D](docs/screenshots/overview-1920-light.png), [Overview 1440×900 dark 2D](docs/screenshots/overview-1440.png), [Research Lab light 3D](docs/screenshots/research-1920-light.png), and [Research Lab dark 2D](docs/screenshots/research-1440.png). Capture the running API and Vite app again with `node scripts/capture_research.mjs` from `frontend/`.
 
 ## Run the demo
 
@@ -122,9 +122,9 @@ Key documents: [system design](docs/SYSTEM_DESIGN.md), [data contract](docs/DATA
 
 ## Dashboard preview
 
-![VigilairOne Overview at 1440 × 900, showing the fictional hex map and incident queue](docs/screenshots/overview-1440.png)
+![VigilairOne Overview in 3D at 1920 × 1080, showing the fictional hex map and incident queue](docs/screenshots/overview-1920-light.png)
 
-[View Overview at 1920 × 1080 in light mode](docs/screenshots/overview-1920-light.png) · [View Research Lab at 1440 × 900](docs/screenshots/research-1440.png) · [View Research Lab at 1920 × 1080 in light mode](docs/screenshots/research-1920-light.png)
+[View Overview in 2D at 1440 × 900](docs/screenshots/overview-1440.png) · [View Research Lab in 2D at 1440 × 900](docs/screenshots/research-1440.png) · [View Research Lab in 3D at 1920 × 1080](docs/screenshots/research-1920-light.png)
 
 The live-demo camera panel uses the project-owned synthetic frame at `frontend/public/demo/night-camera-synthetic.png` and overlays the drone and bird detections in the browser.
 
